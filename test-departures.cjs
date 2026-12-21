@@ -99,12 +99,21 @@ const feature={properties:{...station,mode:[{tram:null},{bus:null},{metro:null},
 const address={...feature,properties:{id:'KVE:1',name:'Gate 2'}};
 assert.deepEqual(placeChoices([feature,feature,address],true).map(c=>c.mode),['bus','rail','tram','metro']);
 assert.equal(placeChoices([feature,feature,address]).length,2);
+for(const category of ['ferryStop','ferryPort','harbourPort']){
+ const port={...feature,properties:{...station,category:[category]}};
+ assert.deepEqual(placeChoices([port],true).map(c=>c.mode),['water'])
+}
+const interchange={...feature,properties:{...station,mode:[{water:null},{bus:null}]}};
+assert.deepEqual(placeChoices([interchange],true).map(c=>c.mode),['bus','water']);
+const harbor={place:station,mode:'water'};
+assert.deepEqual(parseFavorites(JSON.stringify([bus,harbor,harbor])),[bus,harbor]);
 console.log('Stop and favorite checks passed');
 
 const {closestBoard,directRoute,routeIndex,parseRoutes,routeSide}=load(s=>s);
 const platform={...station,id:'NSR:StopPlace:10',parent:station};
 const edge=(distance,mode)=>({node:{distance,place:{stopPlace:{...platform,transportMode:[mode]}}}});
-assert.deepEqual(closestBoard([edge(30,'metro'),edge(10,'water'),edge(20,'tram')]),{place:station,mode:'tram'});
+assert.deepEqual(closestBoard([edge(30,'metro'),edge(10,'water'),edge(20,'tram')]),harbor);
+assert.deepEqual(closestBoard([edge(30,'metro'),edge(10,'air'),edge(20,'tram')]),{place:station,mode:'tram'});
 assert.deepEqual(closestBoard([edge(3,'coach')]),{place:station,mode:'bus'});
 assert.equal(closestBoard([]),null);
 const destination={id:'NSR:StopPlace:2',name:'Hub'};
@@ -116,7 +125,9 @@ assert.equal(directRoute({rides:[]}),null);
 assert.equal(directRoute({rides:[{...ride,fromPlace:{name:'Centre'}}]}),null);
 assert.equal(routeIndex([route],{...route,mode:'bus'}),-1);
 assert.equal(routeIndex([route],{...route,destination:{...destination,id:'NSR:StopPlace:3'}}),-1);
-assert.deepEqual(parseRoutes(JSON.stringify([null,{},route,route,{...route,mode:'ferry'}])),[route]);
+const sailing=directRoute({rides:[{...ride,mode:'water'}]});
+assert.deepEqual(sailing,{...harbor,destination});
+assert.deepEqual(parseRoutes(JSON.stringify([null,{},route,route,sailing,{...route,mode:'air'}])),[route,sailing]);
 assert.deepEqual(parseRoutes('bad JSON'),[]);
 
 // An intermediate stop is valid, a namesake or a skipped stop is not.

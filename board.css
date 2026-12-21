@@ -95,6 +95,7 @@
 
 #board.metro .service{background:var(--metro)}
 #board.tram .service{background:var(--tram)}
+#board.water .service{background:var(--water)}
 #destinationFilter[open]{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px}
 .guideHead,.destinationActions{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0d2753}
 #destinationContext{display:block;overflow-wrap:anywhere;color:var(--muted)}

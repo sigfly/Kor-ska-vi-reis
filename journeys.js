@@ -19,7 +19,7 @@ const tripQuery=`query Routes($from:Location!,$to:Location!,$time:DateTime!,$arr
   nextPageCursor previousPageCursor
   tripPatterns{
    legs{
-    mode distance expectedStartTime expectedEndTime aimedStartTime aimedEndTime realtime
+    mode transportSubmode distance expectedStartTime expectedEndTime aimedStartTime aimedEndTime realtime
     fromPlace{name quay{publicCode stopPlace{id name latitude longitude parent{id name}}}}
     toPlace{name quay{publicCode stopPlace{id name parent{id name}}}}
     line{publicCode name} serviceJourney{id}
@@ -44,6 +44,13 @@ function timestampFor(input){
 }
 function locationInput({latitude,longitude}){
  return {coordinates:{latitude,longitude}}
+}
+function rideLabel({mode,transportSubmode}){
+ if(mode==='water'){
+  if(/CarFerry$/i.test(transportSubmode))return 'Car ferry';
+  if(/PassengerFerry$/i.test(transportSubmode))return 'Passenger ferry'
+ }
+ return modeLabels[mode]
 }
 function normalizeTrip(pattern){
  const legs=[],rides=[];

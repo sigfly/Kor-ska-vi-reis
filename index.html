@@ -27,6 +27,7 @@
 <symbol id="busSign" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16M8 16h.5m7 0h.5M7 19v2m10-2v2M2 9v2m20-2v2"/></symbol>
 <symbol id="tramSign" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M5 13h14m-10 3h.1m5.8 0h.1M9 19l-3 3m9-3 3 3M12 6l3-3-3-2-3 2z"/></symbol>
 <symbol id="metroSign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 8h10m-5 0v9" stroke-width="2.6"/></symbol>
+<symbol id="waterSign" viewBox="0 0 24 24"><path d="M5 11V6h14v5M9 6V3h6v3M6 18l-3-6 9-3 9 3-3 6M12 9v7M2 20q2.5 2 5 0t5 0 5 0 5 0"/></symbol>
 <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/></symbol>
 <symbol id="tableIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 14h20M9 9v11"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
@@ -91,6 +92,7 @@
     <button type="button" class="tram" data-mode="tram" aria-pressed="true"><svg aria-hidden="true"><use href="#tramSign"/></svg>Tram</button>
     <button type="button" class="metro" data-mode="metro" aria-pressed="true"><svg aria-hidden="true"><use href="#metroSign"/></svg>Metro</button>
     <button type="button" class="rail" data-mode="rail" aria-pressed="true"><svg aria-hidden="true"><use href="#railSign"/></svg>Train</button>
+    <button type="button" class="water" data-mode="water" aria-pressed="true" title="Ferries and passenger boats" aria-label="Ferries and passenger boats"><svg aria-hidden="true"><use href="#waterSign"/></svg>Ferry</button>
    </div>
   </form>
   <p id="status" role="status"></p>
@@ -136,7 +138,7 @@
  </section>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v4</small><span>Norwegian time</span></div></footer>
 <dialog id="installHelp" aria-labelledby="installTitle">
  <form method="dialog">
   <div class="guideHead">

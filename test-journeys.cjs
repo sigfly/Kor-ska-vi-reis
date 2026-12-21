@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const source=['departures.js','journeys.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
-const {localTime,timestampFor,normalizeTrip,findJourneys,candidateData,readCandidates}=
- new Function(source+';return {localTime,timestampFor,normalizeTrip,findJourneys,candidateData,readCandidates}')();
+const {localTime,timestampFor,normalizeTrip,findJourneys,candidateData,readCandidates,rideLabel,boardingLabel}=
+ new Function(source+';return {localTime,timestampFor,normalizeTrip,findJourneys,candidateData,readCandidates,rideLabel,boardingLabel}')();
 
 const now=Date.parse('2026-01-01T22:45:00Z');
 assert.equal(localTime(now),'2026-01-01T23:45');
@@ -25,7 +25,19 @@ assert.equal(route.walk,415);
 assert.equal(route.walkingTime,7*60000);
 assert.deepEqual(route.rides.map(r=>r.mode),['metro','rail']);
 assert.equal(normalizeTrip({legs:[leg('foot',0,3,240)]}),null);
-assert.equal(normalizeTrip({legs:[leg('water',2,8)]}),null);
+assert.equal(normalizeTrip({legs:[leg('air',2,8)]}),null);
+const ferry={...leg('water',2,28),transportSubmode:'localCarFerry'};
+assert.equal(rideLabel(ferry),'Car ferry');
+assert.equal(rideLabel({...ferry,transportSubmode:'localPassengerFerry'}),'Passenger ferry');
+assert.equal(rideLabel(leg('water',1,3)),'Ferry / boat');
+assert.equal(boardingLabel('water'),'Quay');
+assert.equal(boardingLabel('rail'),'Track');
+assert.equal(boardingLabel('bus'),'Platform');
+const transfer=normalizeTrip({legs:[ferry,leg('foot',28,32,260),leg('bus',38,45)]});
+assert.deepEqual(transfer.rides.map(r=>r.mode),['water','bus']);
+assert.equal(transfer.walk,260);
+const restored=readCandidates(JSON.stringify([candidateData(transfer)]),now);
+assert.equal(rideLabel(restored[0].rides[0]),'Car ferry');
 assert.equal(normalizeTrip({legs:[leg('tram',2,8),leg('rail',7,10)]}),null);
 assert.equal(normalizeTrip({legs:[{...leg('tram',2,8),fromEstimatedCall:{cancellation:true}}]}),null);
 assert.equal(normalizeTrip({legs:[leg('trolleybus',2,8)]}).rides[0].mode,'bus');
@@ -44,12 +56,17 @@ async function run(){
  const cursors=[];
  const {routes}=await findJourneys(params,controller,async(q,v)=>{
   assert.deepEqual(v.from.coordinates,from);
-  assert.deepEqual(v.modes.map(m=>m.transportMode).sort(),['bus','coach','metro','rail','tram','trolleybus']);
+  assert.deepEqual(v.modes.map(m=>m.transportMode).sort(),['bus','coach','metro','rail','tram','trolleybus','water']);
   cursors.push(v.cursor);
   const times=v.cursor?[12,65,80,120,140]:[-2,2,12,2];
   return {trip:{tripPatterns:times.map(trip),nextPageCursor:'later'}}
  });
  assert.deepEqual(cursors,[null,'later']);
+ const crossing=await findJourneys({...params,types:['water']},controller,async(q,v)=>{
+  assert.deepEqual(v.modes,[{transportMode:'water'}]);
+  return {trip:{tripPatterns:[{legs:[ferry]}]}}
+ });
+ assert.equal(crossing.routes[0].rides[0].mode,'water');
  assert.deepEqual(routes.map(r=>(r.start-now)/60000),[2,12,65,80,120]);
  const earlier=await findJourneys({...params,arrive:true,types:['rail','metro']},controller,async(q,v)=>{
   assert.deepEqual(v.modes,[{transportMode:'rail'},{transportMode:'metro'}]);

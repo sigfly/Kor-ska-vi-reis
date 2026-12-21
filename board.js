@@ -237,7 +237,7 @@ function openBoard(item){
  board.className=mode;
  $('boardSign').setAttribute('href','#'+mode+'Sign');
  $('stopName').textContent=place.name;
- $('trackTitle').textContent=rail?translate('Track'):translate('Platform');
+ $('trackTitle').textContent=translate(boardingLabel(mode));
  $('boardMessage').textContent=translate('Loading departures…');
  $('boardStatus').textContent='Entur';
  $('boardStatus').className='';

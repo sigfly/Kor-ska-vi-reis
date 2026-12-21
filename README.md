@@ -9,13 +9,15 @@
 - På Android åpner knappen installasjonsvalget når nettleseren tilbyr det. Ellers får du veiledning for Chrome-menyen.
 - På iPhone og iPad velger du **Del** i Safari og deretter **Legg til på Hjem-skjerm**. Slå på **Åpne som nettapp** hvis valget vises. Lagre favoritter fra appikonet, siden Safari har en egen liste.
 
-Appen kan åpnes uten nett etter første innlasting og mellomlagring. Stedssøk, reisesøk og oppdaterte avganger trenger nettilgang. Bare appfilene lagres av tjenestearbeideren i [sw.js](sw.js). Ved nye versjoner må versjonsnummeret der endres for å oppdatere filene for frakoblet bruk.
+Versjonsnummeret står nederst på siden. Appen kan åpnes uten nett etter første innlasting og mellomlagring. Stedssøk, reisesøk og oppdaterte avganger trenger nettilgang. Bare appfilene lagres av tjenestearbeideren i [sw.js](sw.js). Ved nye versjoner oppdateres versjonsnummeret i både [index.html](index.html) og [sw.js](sw.js).
 
 For lokal testing kan du kjøre `python -m http.server 8000 --bind 127.0.0.1` i prosjektmappen og åpne [appen lokalt](http://127.0.0.1:8000/). Åpner du [index.html](index.html) direkte som fil, er installasjon og frakoblet bruk via tjenestearbeideren utilgjengelig. Det er ingen byggetrinn eller API-nøkler.
 
 ## Avgangstavler
 
-Appen starter på **Avgangstavler**. Trykk på søkefeltet for å søke etter en holdeplass eller stasjon, eller velg **Nærmeste stoppested**. Knappen vises når nettleseren støtter posisjon og tilgangen ikke er blokkert. Appen ber om posisjon når du trykker. Den åpner tavlen for transportmiddelet ved nærmeste plattform innen 50 km, målt i luftlinje. Nettleseren kan bruke GPS, Wi-Fi eller andre posisjonskilder.
+Appen starter på **Avgangstavler**. Trykk på søkefeltet for å søke etter en holdeplass, stasjon eller kai, eller velg **Nærmeste stoppested**. Knappen vises når nettleseren støtter posisjon og tilgangen ikke er blokkert. Appen ber om posisjon når du trykker. Den åpner tavlen for transportmiddelet ved nærmeste plattform eller kai innen 50 km, målt i luftlinje. Nettleseren kan bruke GPS, Wi-Fi eller andre posisjonskilder.
+
+Velg **Ferge / båt** for å se avganger med ferge og hurtigbåt. Tavlen viser kainummer eller bokstav når Entur oppgir det. På knutepunkter som Nesoddtangen kan du lagre egne favoritter for båt og buss.
 
 **Favorittstopp** lagrer et stoppested, et transportmiddel og en retning. Trykk på stjernen på tavlen for å lagre inntil ni stopp.
 
@@ -28,7 +30,7 @@ Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunk
 ## Planlegg en reise
 
 1. Behold **Min posisjon** eller velg et treff for avreisestedet. Søk etter en adresse, et sted eller en holdeplass i **Til**. Sjekk kommunen og husnummeret. Et treff merket **Gate** viser til et punkt på gaten.
-2. Velg **Reis nå**, **Avreise** eller **Ankomst**. Dato og tid følger norsk tid. Buss, trikk, T-bane og tog er valgt fra start. Trykk på et transportmiddel for å ta det ut av søket.
+2. Velg **Reis nå**, **Avreise** eller **Ankomst**. Dato og tid følger norsk tid. Buss, trikk, T-bane, tog og ferge er valgt fra start. **Ferge** dekker både bilferger og passasjerbåter, inkludert hurtigbåter. Reisesøket gjelder passasjerer til fots. Trykk på et transportmiddel for å ta det ut av søket.
 3. Trykk **Finn reiser**. Appen velger inntil fem forslag fra Entur. Ved få avganger går søket utover den første timen, eller bakover i tid ved valgt ankomst. Søket følger inntil fem resultatsider. Det kan komme færre enn fem forslag.
 4. Åpne en rad for å se gange, avgang, bytter, ventetid og ankomst. Tidene gjelder hele reisen, inkludert gange. Rutetider og sanntidsanslag kan endre seg.
 5. Velg **Lagre reise** for å beholde et forslag i **Kandidatreiser**. Tider er lagret slik de var ved søket. Reisen fjernes ved starten av første etappe, også når den er til fots. Hvis appen er lukket, ryddes listen neste gang den åpnes.

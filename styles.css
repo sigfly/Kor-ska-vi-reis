@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{
- color-scheme:dark;--bus:#64e1bd;--rail:#a7da56;--tram:#81cfff;--metro:#ffac67;
+ color-scheme:dark;--bus:#64e1bd;--rail:#a7da56;--tram:#81cfff;--metro:#ffac67;--water:#c0adff;
  --muted:#acbfd8;--border:#31435b;--panel:#111e30;--blue:#073483;
  font:16px/1.4 "Segoe UI",system-ui,sans-serif;color:#f6f9ff;background:#060b13;
  font-variant-numeric:tabular-nums
@@ -91,6 +91,7 @@ main.wrap{width:min(100% - 48px,820px);flex:1;padding-block:clamp(24px,5vh,58px)
 #submit{margin-left:auto;min-height:50px;min-width:206px;gap:24px;font-size:18px}
 #modes{gap:10px;margin-top:22px;flex-wrap:wrap}
 .bus{--accent:var(--bus)}.rail{--accent:var(--rail)}.tram{--accent:var(--tram)}.metro{--accent:var(--metro)}
+.water{--accent:var(--water)}
 :is(.options,.favoriteLink) span svg,#modes button[aria-pressed=true] svg{color:var(--accent)}
 #modes button{height:40px;border:1px solid var(--border);background:var(--panel);padding:0 15px;font-size:15px}
 #modes button:hover{border-color:#8caccd}
@@ -119,6 +120,7 @@ h2{font-size:21px;gap:10px;letter-spacing:-.02em}
 .unstar svg{fill:currentColor}
 footer{background:#0e1828;color:var(--muted);font-size:14px}
 footer .wrap{justify-content:space-between;padding-block:16px}
+#version{color:#8b9db6;font-size:12px}
 a{color:var(--tram)}
 dialog{background:#0c1522;color:white;border:0}
 
@@ -169,7 +171,7 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
  .field:before{left:15px}
  .from:after{left:22.5px}
  #swap{width:41px;height:41px;right:12px}
- #modes{gap:6px;display:grid;grid-template-columns:repeat(4,1fr)}
+ #modes{gap:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
  #modes button{padding:0 4px;gap:5px;font-size:14px}
  #submit{min-width:0;gap:10px;padding:12px 16px;font-size:16px}
  .timeChoice select{min-width:0;font-size:15px;padding-inline:36px 3px}

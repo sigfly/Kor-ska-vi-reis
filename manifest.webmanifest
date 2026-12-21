@@ -3,7 +3,7 @@
   "name": "Kor ska vi reis?",
   "short_name": "Kor ska vi reis?",
   "lang": "nb",
-  "description": "Avgangstavler og reiseplanlegger for buss, trikk, T-bane og tog i Norge.",
+  "description": "Avgangstavler og reiseplanlegger for buss, trikk, T-bane, tog, ferge og hurtigbåt i Norge.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

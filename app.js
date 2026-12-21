@@ -305,12 +305,13 @@ function stamp(time,reference=Date.now(),precise=false){
  return prefix+(precise&&!value.endsWith(':00')?value:value.slice(0,5))
 }
 function badge(ride){
- const code=ride.line?.publicCode||ride.line?.name||translate(modeLabels[ride.mode]);
- return '<span class="badge '+ride.mode+'" title="'+translate(modeLabels[ride.mode])+'">'+icon(ride.mode+'Sign')+esc(code)+'</span>'
+ const label=translate(rideLabel(ride));
+ const code=ride.line?.publicCode||ride.line?.name||label;
+ return '<span class="badge '+ride.mode+'" title="'+label+'">'+icon(ride.mode+'Sign')+esc(code)+'</span>'
 }
-function stopLabel(point,rail){
+function stopLabel(point,mode){
  const code=point?.quay?.publicCode;
- return esc(point?.name||'—')+(code?' · '+translate(rail?'Track':'Platform')+' '+esc(code):'')
+ return esc(point?.name||'—')+(code?' · '+translate(boardingLabel(mode))+' '+esc(code):'')
 }
 function tripDetails(route){
  const steps=[];
@@ -323,12 +324,12 @@ function tripDetails(route){
   if(prev&&leg.start-prev.end>=1000){
    steps.push('<li class="wait">'+icon('clockIcon')+translate('Wait')+' '+transferTime(leg.start-prev.end)+'</li>')
   }
-  const walking=leg.mode==='foot',rail=leg.mode==='rail';
-  const to=walking&&i===route.legs.length-1?esc(route.destination||translate('My location')):stopLabel(leg.toPlace,rail||(walking&&route.legs[i+1]?.mode==='rail'));
+  const walking=leg.mode==='foot',next=route.legs[i+1];
+  const to=walking&&!next?esc(route.destination||translate('My location')):stopLabel(leg.toPlace,walking?next.mode:leg.mode);
   const headsign=leg.fromEstimatedCall?.destinationDisplay?.frontText;
   const heading=walking?icon('walk')+translate('Walk')+' '+distance(leg.distance):
-   badge(leg)+' '+translate(modeLabels[leg.mode])+(headsign?' '+translate('Towards').toLowerCase()+' '+esc(headsign):'');
-  const start=walking?(i?stopLabel(leg.fromPlace,prev.mode==='rail'):esc(route.origin||translate('My location'))):stopLabel(leg.fromPlace,rail);
+   badge(leg)+' '+translate(rideLabel(leg))+(headsign?' '+translate('Towards').toLowerCase()+' '+esc(headsign):'');
+  const start=walking&&!prev?esc(route.origin||translate('My location')):stopLabel(leg.fromPlace,walking?prev.mode:leg.mode);
   const live=walking?'':' · '+translate(leg.realtime?'Real time':'Scheduled time');
   steps.push('<li><div class="legHeading">'+heading+'</div><div class="legTime">'+duration(leg.end-leg.start)+live+'</div>'+
    '<div class="point"><time>'+stamp(leg.start,route.start,true)+'</time>'+start+'</div>'+

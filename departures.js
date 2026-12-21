@@ -13,8 +13,11 @@ const departureQuery=`query Board($id:String!,$modes:[TransportModes!]!,$limit:I
 }`;
 const busModes=['bus','coach','trolleybus'];
 
-const modesByType={bus:busModes,rail:['rail'],tram:['tram'],metro:['metro']};
-const modeLabels={bus:'Bus',rail:'Train',tram:'Tram',metro:'Metro'};
+const modesByType={bus:busModes,rail:['rail'],tram:['tram'],metro:['metro'],water:['water']};
+const modeLabels={bus:'Bus',rail:'Train',tram:'Tram',metro:'Metro',water:'Ferry / boat'};
+function boardingLabel(mode){
+ return mode==='rail'?'Track':mode==='water'?'Quay':'Platform'
+}
 const nearestQuery=`query Nearby($latitude:Float!,$longitude:Float!,$modes:[TransportMode!]!){
  nearest(latitude:$latitude,longitude:$longitude,maximumDistance:50000,maximumResults:10,
          filterByPlaceTypes:[quay],filterByModes:$modes){
@@ -80,7 +83,7 @@ function placeChoices(features,boards=false){
   const place={id:p.id,name:p.name,latitude,longitude,region,label:p.label||p.name};
   const stop=/^NSR:StopPlace:\d+$/.test(p.id);
   const categories={bus:/^(onstreetBus|busStation|coachStation)$/i,rail:/^railStation$/i,
-   metro:/^metroStation$/i,tram:/^(onstreetTram|tramStation)$/i};
+   metro:/^metroStation$/i,tram:/^(onstreetTram|tramStation)$/i,water:/^(ferryStop|ferryPort|harbourPort)$/i};
   const types=Object.keys(modesByType).filter(type=>
    p.mode?.some(m=>modesByType[type].some(key=>Object.hasOwn(m,key)))||
    p.category?.some(c=>categories[type].test(c)));

@@ -4,6 +4,11 @@ const vm=require('node:vm');
 const {test}=require('node:test');
 const read=file=>fs.readFileSync(file,'utf8');
 
+test('Footer version matches the offline cache release',()=>{
+ const release=read('index.html').match(/id="version">(v\d+)</)[1];
+ assert.ok(read('sw.js').includes("const version=prefix+'"+release+"'"))
+});
+
 test('Manifest and home screen icons work in the GitHub Pages subdirectory',()=>{
  const manifest=JSON.parse(read('manifest.webmanifest'));
  const root='https://sigfly.github.io/Kor-ska-vi-reis/';
