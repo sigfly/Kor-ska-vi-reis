@@ -94,7 +94,7 @@ const bokmal={
  "Find journeys":"Finn reiser","Transport modes":"Transportmidler",
  "Journey options":"Reiseforslag","My location":"Min posisjon",
  "Tap the star on a departure board to save a stop and direction here.":"Trykk på stjernen på avgangstavlen for å lagre stoppested og retning her.",
- "Find a stop":"Finn stoppested","Travel data from":"Reisedata fra","Norwegian time":"Norsk tid",
+ "Travel data from":"Reisedata fra","Norwegian time":"Norsk tid",
  "Searching…":"Søker …","No results":"Ingen treff",
  "Search unavailable. Try again.":"Søket er utilgjengelig. Prøv igjen.",
  "Choose a place from the list.":"Velg et sted fra listen.",

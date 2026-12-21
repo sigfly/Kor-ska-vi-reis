@@ -112,6 +112,20 @@
    <button id="closest" class="primary" hidden><svg aria-hidden="true"><use href="#gps"/></svg>Closest stop</button>
   </div>
   <p id="nearbyStatus" role="status"></p>
+  <section id="saved">
+   <h2><svg aria-hidden="true"><use href="#starIcon"/></svg>Favorite stops <small id="favoriteCount"></small></h2>
+   <p id="favoriteEmpty">Tap the star on a departure board to save a stop and direction here.</p>
+   <p id="storageNote" hidden>Storage unavailable. Favorites last only while this page is open.</p>
+   <div id="favoriteList"></div>
+  </section>
+  <section id="savedRoutes">
+   <h2><svg aria-hidden="true"><use href="#route"/></svg>Favorite routes</h2>
+   <div id="routeEmpty">
+    <p>Choose “Favorite route” on a direct journey to save its departure board here.</p>
+    <button id="findRoute">Plan journey<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+   </div>
+   <div id="routeList"></div>
+  </section>
  </section>
  <section id="candidates" hidden>
   <h2>Candidate trips</h2>
@@ -119,26 +133,9 @@
   <div id="candidateList"></div>
  </section>
  <p id="candidateNote" role="status"></p>
- <section id="saved">
-  <h2><svg aria-hidden="true"><use href="#starIcon"/></svg>Favorite stops <small id="favoriteCount"></small></h2>
-  <div id="favoriteEmpty">
-   <p>Tap the star on a departure board to save a stop and direction here.</p>
-   <button id="findStop" hidden>Find a stop<svg aria-hidden="true"><use href="#chevron"/></svg></button>
-  </div>
-  <p id="storageNote" hidden>Storage unavailable. Favorites last only while this page is open.</p>
-  <div id="favoriteList"></div>
- </section>
- <section id="savedRoutes">
-  <h2><svg aria-hidden="true"><use href="#route"/></svg>Favorite routes</h2>
-  <div id="routeEmpty">
-   <p>Choose “Favorite route” on a direct journey to save its departure board here.</p>
-   <button id="findRoute">Plan journey<svg aria-hidden="true"><use href="#chevron"/></svg></button>
-  </div>
-  <div id="routeList"></div>
- </section>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v4</small><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v5</small><span>Norwegian time</span></div></footer>
 <dialog id="installHelp" aria-labelledby="installTitle">
  <form method="dialog">
   <div class="guideHead">

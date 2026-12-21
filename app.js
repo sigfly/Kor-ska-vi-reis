@@ -147,16 +147,13 @@ function view(stations,candidates=false){
  $('boardTab').setAttribute('aria-pressed',stations);
  $('candidateTab').setAttribute('aria-pressed',candidates);
  $('candidates').hidden=!candidates;
- $('saved').hidden=candidates;
- $('savedRoutes').hidden=!stations;
  $('stations').hidden=!stations;
  $('planner').hidden=stations||candidates;
- $('findStop').hidden=stations;
  if(!stations)cancelNearby()
 }
 $('plannerTab').onclick=$('findRoute').onclick=()=>view(false);
 $('candidateTab').onclick=()=>{pruneTrips();view(false,true)};
-$('boardTab').onclick=$('findStop').onclick=()=>view(true);
+$('boardTab').onclick=()=>view(true);
 $('swap').onclick=()=>{
  const previous=fromField.place,value=$('from').value;
  fromField.set(toField.place,$('to').value);
