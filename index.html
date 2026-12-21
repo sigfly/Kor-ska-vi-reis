@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#073483">
+ <title>Where to go?</title>
+ <link rel="stylesheet" href="styles.css">
+ <link rel="stylesheet" href="board.css">
+ <script defer src="ui.js"></script>
+ <script defer src="departures.js"></script>
+ <script defer src="journeys.js"></script>
+ <script defer src="board.js"></script>
+ <script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol>
+<symbol id="railSign" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M5 7h14M9 14h.5m5 0h.5M9 18l-3 4m9-4 3 4M8 20h8"/></symbol>
+<symbol id="busSign" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16M8 16h.5m7 0h.5M7 19v2m10-2v2M2 9v2m20-2v2"/></symbol>
+<symbol id="tramSign" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M5 13h14m-10 3h.1m5.8 0h.1M9 19l-3 3m9-3 3 3M12 6l3-3-3-2-3 2z"/></symbol>
+<symbol id="metroSign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 8h10m-5 0v9" stroke-width="2.6"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/></symbol>
+<symbol id="tableIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 14h20M9 9v11"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="swapIcon" viewBox="0 0 24 24"><path d="M7 20V4L3 8m14-4v16l4-4"/></symbol>
+<symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="3.5" r="1.7"/><path d="m5 13 2-4 5-2 4 5 3 1m-7-6-2 7 5 3 1 5m-6-8-2 5-4 3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+</svg>
+<header>
+ <div class="mast wrap">
+  <h1>Where to go?</h1>
+  <div class="tools">
+   <time id="now" aria-label="Time in Norway"></time>
+   <label class="locale"><svg aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><option value="nb">Norsk</option><option value="en">English</option></select></label>
+  </div>
+ </div>
+ <nav><div class="wrap">
+  <button id="plannerTab" aria-pressed="true" aria-controls="planner"><svg aria-hidden="true"><use href="#route"/></svg>Plan journey</button>
+  <button id="boardTab" aria-pressed="false" aria-controls="stations"><svg aria-hidden="true"><use href="#tableIcon"/></svg>Departures</button>
+  <button id="candidateTab" aria-pressed="false" aria-controls="candidates"><svg aria-hidden="true"><use href="#bookmark"/></svg>Candidate trips<span id="candidateCount"></span></button>
+ </div></nav>
+</header>
+<main class="wrap">
+ <section id="planner">
+  <form id="journey">
+   <div class="endpoints">
+    <div class="field from">
+      <label for="from">From</label>
+      <input id="from" type="text" placeholder="Address, stop or place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromOptions">
+      <button type="button" class="clear" aria-label="Clear" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="options" id="fromOptions" role="listbox" aria-label="From" hidden></div>
+     </div>
+    <button id="swap" type="button" aria-label="Swap origin and destination"><svg aria-hidden="true"><use href="#swapIcon"/></svg></button>
+    <div class="field to">
+      <label for="to">To</label>
+      <input id="to" type="text" placeholder="Address, stop or place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toOptions">
+      <button type="button" class="clear" aria-label="Clear" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="options" id="toOptions" role="listbox" aria-label="To" hidden></div>
+     </div>
+   </div>
+   <div class="controls">
+    <label class="timeChoice"><svg aria-hidden="true"><use href="#clockIcon"/></svg><select id="when" aria-label="Travel time">
+     <option value="now">Leave now</option><option value="depart">Depart at</option><option value="arrive">Arrive by</option>
+    </select></label>
+    <div id="schedule" hidden>
+     <input id="date" type="date" aria-label="Date">
+     <input id="hour" type="time" aria-label="Time in Norway">
+    </div>
+    <button id="submit" class="primary">Find journeys<svg aria-hidden="true"><use href="#go"/></svg></button>
+   </div>
+   <div id="modes" role="group" aria-label="Transport modes">
+    <button type="button" class="bus" data-mode="bus" aria-pressed="true"><svg aria-hidden="true"><use href="#busSign"/></svg>Bus</button>
+    <button type="button" class="tram" data-mode="tram" aria-pressed="true"><svg aria-hidden="true"><use href="#tramSign"/></svg>Tram</button>
+    <button type="button" class="metro" data-mode="metro" aria-pressed="true"><svg aria-hidden="true"><use href="#metroSign"/></svg>Metro</button>
+    <button type="button" class="rail" data-mode="rail" aria-pressed="true"><svg aria-hidden="true"><use href="#railSign"/></svg>Train</button>
+   </div>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="results" hidden>
+   <h2 tabindex="-1" id="resultTitle">Journey options</h2>
+   <div id="routes"></div>
+  </section>
+ </section>
+ <section id="stations" hidden>
+  <div class="endpoints"><div class="field stop">
+      <label for="stop">Departure board</label>
+      <input id="stop" type="text" placeholder="Search stops and stations" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stopOptions">
+      <button type="button" class="clear" aria-label="Clear" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="options" id="stopOptions" role="listbox" aria-label="Departure board" hidden></div>
+     </div></div>
+ </section>
+ <section id="candidates" hidden>
+  <h2>Candidate trips</h2>
+  <p id="candidateEmpty">Save a journey from your search results. It stays here until the first leg starts.</p>
+  <div id="candidateList"></div>
+ </section>
+ <p id="candidateNote" role="status"></p>
+ <section id="saved">
+  <h2><svg aria-hidden="true"><use href="#starIcon"/></svg>Favorite stops <small id="favoriteCount"></small></h2>
+  <div id="favoriteEmpty">
+   <p>Tap the star on a departure board to save a stop and direction here.</p>
+   <button id="findStop">Find a stop<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  </div>
+  <p id="storageNote" hidden>Storage unavailable. Favorites last only while this page is open.</p>
+  <div id="favoriteList"></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><span>Norwegian time</span></div></footer>
+<dialog id="board" aria-labelledby="boardTitle">
+ <div class="boardTop">
+  <svg class="stopSign" aria-hidden="true"><use id="boardSign" href="#railSign"/></svg>
+  <h2 id="boardTitle"><span>Departures</span> <b id="stopName"></b></h2>
+  <time id="boardClock" aria-label="Time in Norway"></time>
+ </div>
+ <div class="boardBar">
+  <button id="closeBoard" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back</button>
+  <strong id="direction" aria-live="polite"></strong>
+  <button id="filterDestinations" aria-haspopup="dialog" aria-controls="destinationFilter" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8Z"/></svg><span>Destinations</span><b id="destinationCount"></b></button>
+  <button id="favorite" aria-pressed="false"><svg aria-hidden="true"><use href="#starIcon"/></svg><span>Favorite</span></button>
+  <button id="reverse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>Change direction</button>
+ </div>
+ <div id="favoriteNotice" role="status"></div>
+ <div id="boardScroll" tabindex="0" aria-label="Upcoming departures">
+  <table aria-label="Departures by expected time">
+   <thead><tr><th>Scheduled</th><th>Line</th><th>Destination</th><th>Expected</th><th>Time to departure</th><th id="trackTitle">Track</th><th>Via</th><th>Provider</th></tr></thead>
+   <tbody id="departures"></tbody>
+  </table>
+  <p id="boardMessage" role="status"></p>
+ </div>
+ <div class="boardFoot"><span>* Scheduled time only</span><span id="boardStatus" role="status"></span></div>
+</dialog>
+<dialog id="destinationFilter" aria-labelledby="destinationTitle" aria-describedby="destinationContext">
+ <div class="guideHead">
+  <div><h2 id="destinationTitle">Destinations</h2><small id="destinationContext"></small></div>
+  <button id="closeDestinations" aria-label="Close" autofocus>✕</button>
+ </div>
+ <input type="search" id="destinationSearch" aria-label="Search destinations" placeholder="Search destinations" aria-controls="destinationList" autocomplete="off">
+ <div id="destinationList"></div>
+ <div id="destinationEmpty" role="status" hidden>No matching stops</div>
+ <div class="destinationActions"><button id="allDestinations">Show all</button><button id="applyDestinations" class="primary">Apply filter</button></div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v18l-7-5-7 5Z"/></symbol></svg>
+</body>
+</html>
