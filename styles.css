@@ -23,6 +23,30 @@ header{background:#073483 url('night.svg') center bottom 55px / auto 166px no-re
 .mast{height:166px;justify-content:space-between;align-items:flex-start;padding-top:31px}
 h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.046em;line-height:1.2;font-weight:710;text-shadow:0 2px 8px #073483}
 .tools{gap:22px;margin-top:6px}
+#installApp{padding:8px 13px;background:var(--bus);color:#06264a;min-height:38px;font-size:15px;gap:6px}
+#installApp:hover{background:#a4f6dd}
+#installApp svg{width:18px;stroke-width:2.2}
+#installHelp{width:min(420px,94vw);padding:0;max-width:none;max-height:90dvh;border-radius:16px;border:1px solid var(--border)}
+#installHelp::backdrop{background:#020916bb}
+#installHelp img{border-radius:12px}
+#installHelp h2{flex:1;margin:0 12px}
+#installHelp button{width:40px;height:40px}
+#installHelp form>div:not(.guideHead){padding:20px;counter-reset:step}
+#installHelp p{display:block;position:relative;padding-left:38px;line-height:1.5}
+#installHelp p+p{margin-top:18px}
+#installHelp p:before{counter-increment:step;content:counter(step);position:absolute;left:0;border-radius:50%;width:25px;line-height:25px;text-align:center;font-size:14px;font-weight:700;background:var(--bus);color:#06264a}
+#installHelp p svg{margin-left:6px;color:var(--tram)}
+#installHelp small{display:block;margin-top:20px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted)}
+#offlineNote{margin-bottom:18px;color:#ffe3a2}
+@media(max-width:720px){
+ .tools:has(#installApp:not([hidden])){gap:7px}
+ .tools:has(#installApp:not([hidden])) #now{display:none}
+ #installApp{padding:6px 8px;min-height:34px;gap:4px;font-size:13px}
+}
+@media(max-width:374px){
+ .mast:has(#installApp:not([hidden])) h1{font-size:6.1vw}
+ #installApp svg{display:none}
+}
 #now{font-size:26px;font-weight:600;letter-spacing:.01em}
 .locale,.timeChoice{position:relative}
 .locale svg,.timeChoice svg{position:absolute;left:12px;pointer-events:none}

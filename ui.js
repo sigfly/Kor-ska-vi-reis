@@ -10,6 +10,16 @@ try{
  if(saved==='nb'||saved==='en')norwegianUI=saved==='nb'
 }catch{}
 const bokmal={
+ "Install":"Installer","Install app":"Installer appen",
+ "Offline. Connect to search or see live departures.":"Du er frakoblet. Koble til nettet for å søke eller se oppdaterte avganger.",
+ "Open this page in Safari and tap Share.":"Åpne denne siden i Safari og trykk på Del.",
+ "Choose Add to Home Screen.":"Velg Legg til på Hjem-skjerm.",
+ "Turn on Open as Web App if shown, then tap Add.":"Slå på Åpne som nettapp hvis valget vises. Trykk deretter på Legg til.",
+ "Save favorites in the installed app. Safari keeps its own separate list.":"Lagre favorittene i den installerte appen. Safari har en egen favorittliste.",
+ "Open this page in Chrome and tap the menu ⋮.":"Åpne denne siden i Chrome og trykk på menyen ⋮.",
+ "Choose Install app or Add to Home screen. Some versions show Install and create shortcut.":"Velg Installer appen eller Legg til på startskjermen. I noen versjoner heter valget Installer og opprett snarvei.",
+ "Tap Install to confirm.":"Trykk på Installer for å bekrefte.",
+ "Use the install option in your browser menu.":"Velg installasjon i nettlesermenyen.",
  "Departure boards":"Avgangstavler","Closest stop":"Nærmeste stoppested",
  "Finding the closest stop…":"Finner nærmeste stoppested …",
  "No stops found nearby.":"Fant ingen stoppesteder i nærheten.",

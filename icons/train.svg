@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <title>Kor ska vi reis?</title>
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#052568"/><stop offset=".55" stop-color="#1766b7"/><stop offset="1" stop-color="#64bed7"/>
+  </linearGradient>
+  <linearGradient id="side" x2="1" y2=".2">
+   <stop stop-color="#068fa9"/><stop offset="1" stop-color="#64e1bd"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".3" y2="1">
+   <stop stop-color="#154985"/><stop offset="1" stop-color="#051f4a"/>
+  </linearGradient>
+  <path id="fir" d="M0 0h-29l15-29h-9l15-30h-7l15-36 15 36H8l15 30h-9L29 0Z"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h512v512H0z"/>
+ <circle cx="338" cy="139" r="65" fill="#ffedae"/>
+ <g fill="#d5fcff">
+  <path d="m177 67 6 21 21 6-21 6-6 21-6-21-21-6 21-6Z"/>
+  <circle cx="100" cy="135" r="5"/><circle cx="234" cy="58" r="4"/>
+  <circle cx="435" cy="96" r="5"/>
+ </g>
+ <path fill="#418ace" d="M0 180 93 237 237 108 318 175 372 134 512 244v135H0Z"/>
+ <path fill="#b6e6ff" d="m148 188 89-80 78 65-64-27 8 17-29-21-35 32 4-16Zm179-19 45-35 70 55-63-27-15 13 1-14Z"/>
+ <path fill="#16539b" d="M0 247 84 182 177 251 243 210 325 246 463 164 512 211V400H0Z"/>
+ <path fill="#09255a" d="M0 285 147 342 512 287v225H0Z"/>
+ <g fill="#09255a">
+  <use href="#fir" x="453" y="313"/><use href="#fir" x="493" y="296"/>
+  <use href="#fir" x="50" y="314"/><use href="#fir" x="9" y="291"/>
+ </g>
+ <!-- Rails curve out beneath the cab. -->
+ <path fill="#397dbc" d="M109 512q170-49 207-133h64q-17 77-127 133Z"/>
+ <path fill="#b1ecf5" d="M62 512q183-55 231-133h24q-37 84-207 133Zm192 0q109-56 126-133h22q-12 75-99 133Z"/>
+ <path fill="#08204b" d="M0 304 268 204 408 324l-9 60-27 25H264L0 368Z"/>
+ <!-- The nearer car uses the mint stripe and lit windows of night.svg. -->
+ <path fill="url(#side)" d="M0 295Q84 240 230 192Q259 183 300 187L267 388Q98 354 0 354Z"/>
+ <path fill="#e1fffa" d="M0 295Q84 240 230 192Q259 183 300 187L263 214Q131 241 0 304Z"/>
+ <path fill="#0b3266" d="M0 308Q116 254 246 228L235 307 0 335Z"/>
+ <path fill="#ffd475" d="m39 302 22-8v25l-22 4Zm36-13 27-9v32l-27 5Zm43-14 35-11v40l-35 6Zm52-16 42-11v47l-42 6Z"/>
+ <path fill="#e1fffa" d="M0 344q108-9 232-15l14 25L0 350Z"/>
+ <path fill="#f1fffc" d="M226 236Q237 189 276 186Q322 182 352 197Q382 213 417 313Q427 344 408 366L388 389H260Q232 387 224 360Q211 316 226 236Z"/>
+ <path fill="url(#glass)" d="M249 241Q252 218 274 217Q318 213 345 224Q358 230 384 292Q390 306 376 306H252Q239 306 241 292Z"/>
+ <path fill="#2872a8" d="M249 241Q252 218 274 217L315 216 244 278Z"/>
+ <path fill="#1db4ad" d="M222 350Q324 365 422 337Q419 361 389 391H260Q229 388 222 350Z"/>
+ <path fill="#082555" d="M229 318Q319 334 418 315L422 337Q324 365 222 350L218 327Z"/>
+ <path stroke="#ffea8d" stroke-width="13" stroke-linecap="round" d="m252 337 25 2m100-2 22-4"/>
+ <path fill="#072252" d="M272 390l14-16h78l14 16Z"/>
+</svg>

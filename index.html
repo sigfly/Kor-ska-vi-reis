@@ -4,9 +4,16 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="theme-color" content="#073483">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-title" content="Kor ska vi reis?">
+ <link rel="manifest" href="manifest.webmanifest">
+ <link rel="apple-touch-icon" sizes="180x180" href="icons/train-180.png">
+ <link rel="icon" href="icons/train.svg" type="image/svg+xml">
  <title>Where to go?</title>
  <link rel="stylesheet" href="styles.css">
  <link rel="stylesheet" href="board.css">
+ <script defer src="install.js"></script>
  <script defer src="ui.js"></script>
  <script defer src="departures.js"></script>
  <script defer src="journeys.js"></script>
@@ -38,6 +45,9 @@
   <h1>Where to go?</h1>
   <div class="tools">
    <time id="now" aria-label="Time in Norway"></time>
+   <button type="button" id="installApp" hidden aria-label="Install app">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Install
+   </button>
    <label class="locale"><svg aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><option value="nb">Norsk</option><option value="en">English</option></select></label>
   </div>
  </div>
@@ -48,6 +58,7 @@
  </div></nav>
 </header>
 <main class="wrap">
+ <p role="status" id="offlineNote" hidden>Offline. Connect to search or see live departures.</p>
  <section id="planner" hidden>
   <form id="journey">
    <div class="endpoints">
@@ -126,6 +137,29 @@
  <p id="routeNote" role="status"></p>
 </main>
 <footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><span>Norwegian time</span></div></footer>
+<dialog id="installHelp" aria-labelledby="installTitle">
+ <form method="dialog">
+  <div class="guideHead">
+   <img src="icons/train-180.png" alt="" width="52" height="52">
+   <h2 id="installTitle">Install app</h2>
+   <button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div id="iosHelp" hidden>
+   <p>Open this page in Safari and tap Share.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg></p>
+   <p>Choose Add to Home Screen.</p>
+   <p>Turn on Open as Web App if shown, then tap Add.</p>
+   <small>Save favorites in the installed app. Safari keeps its own separate list.</small>
+  </div>
+  <div id="androidHelp" hidden>
+   <p>Open this page in Chrome and tap the menu ⋮.</p>
+   <p>Choose Install app or Add to Home screen. Some versions show Install and create shortcut.</p>
+   <p>Tap Install to confirm.</p>
+  </div>
+  <div id="browserHelp" hidden>
+   <p>Use the install option in your browser menu.</p>
+  </div>
+ </form>
+</dialog>
 <dialog id="board" aria-labelledby="boardTitle">
  <div class="boardTop">
   <svg class="stopSign" aria-hidden="true"><use id="boardSign" href="#railSign"/></svg>

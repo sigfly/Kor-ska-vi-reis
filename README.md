@@ -4,7 +4,14 @@
 
 ## Kom i gang
 
-Åpne [index.html](index.html) med de øvrige filene i samme mappe. For posisjonstilgang anbefales HTTPS eller localhost. Har du Python, kan du kjøre `python -m http.server 8000 --bind 127.0.0.1` i prosjektmappen og åpne [appen lokalt](http://127.0.0.1:8000/). Appen trenger internettilgang. Det er ingen byggetrinn eller API-nøkler.
+Åpne [Kor ska vi reis?](https://sigfly.github.io/Kor-ska-vi-reis/) på telefonen og trykk på **Installer** øverst.
+
+- På Android åpner knappen installasjonsvalget når nettleseren tilbyr det. Ellers får du veiledning for Chrome-menyen.
+- På iPhone og iPad velger du **Del** i Safari og deretter **Legg til på Hjem-skjerm**. Slå på **Åpne som nettapp** hvis valget vises. Lagre favoritter fra appikonet, siden Safari har en egen liste.
+
+Appen kan åpnes uten nett etter første innlasting og mellomlagring. Stedssøk, reisesøk og oppdaterte avganger trenger nettilgang. Bare appfilene lagres av tjenestearbeideren i [sw.js](sw.js). Ved nye versjoner må versjonsnummeret der endres for å oppdatere filene for frakoblet bruk.
+
+For lokal testing kan du kjøre `python -m http.server 8000 --bind 127.0.0.1` i prosjektmappen og åpne [appen lokalt](http://127.0.0.1:8000/). Åpner du [index.html](index.html) direkte som fil, er installasjon og frakoblet bruk via tjenestearbeideren utilgjengelig. Det er ingen byggetrinn eller API-nøkler.
 
 ## Avgangstavler
 
@@ -30,8 +37,8 @@ Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunk
 
 [Entur Geocoder](https://developer.entur.org/pages-geocoder-api/) mottar søketekst etter en kort skrivepause. [Entur Journey Planner](https://developer.entur.org/pages-journeyplanner-journeyplanner/) mottar koordinatene for reisesøket eller nærmeste stoppested, eller stoppesteds-ID for avgangstavlen. Appen ber om posisjon når du søker med **Min posisjon** eller bruker **Nærmeste stoppested**.
 
-Nettleseren lagrer språkvalg, favorittstopp, favorittruter og kandidatreiser lokalt. Kandidatreiser kan inneholde valgte adresser, holdeplasser og tider. Appen lagrer ikke GPS-koordinatene dine. Ved blokkert lagring virker favoritter og kandidatreiser så lenge siden er åpen.
+Nettleseren lagrer språkvalg, favorittstopp, favorittruter og kandidatreiser lokalt i `localStorage`. De som deler en nettleserprofil, deler også listene. Listene synkroniseres ikke mellom enheter og forsvinner hvis du sletter nettstedsdata. Kandidatreiser kan inneholde valgte adresser, holdeplasser og tider. Appen lagrer ikke GPS-koordinatene dine. Ved blokkert lagring virker favoritter og kandidatreiser så lenge siden er åpen.
 
 ## Tester
 
-Kjør `node test-departures.cjs` og `node test-journeys.cjs` med Node.js 20 eller nyere. Testene kjører lokalt uten nettverk og dekker blant annet retningsvalg, favoritter, tidsvinduer, sommertid, bytter og utløp av kandidatreiser.
+Kjør `node --test test-departures.cjs test-journeys.cjs test-install.cjs` med Node.js 20 eller nyere. Testene kjører lokalt uten nettverk og dekker blant annet installasjon, appikoner, mellomlagring, retningsvalg, favoritter, tidsvinduer, sommertid, bytter og utløp av kandidatreiser.
