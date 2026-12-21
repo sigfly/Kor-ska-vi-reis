@@ -7,7 +7,7 @@ const departureQuery=`query Board($id:String!,$modes:[TransportModes!]!,$limit:I
    destinationDisplay{frontText via} quay{id publicCode}
    datedServiceJourney{id}
    serviceJourney{id directionType publicCode operator{name} line{publicCode name authority{name}}}
-   serviceJourneyEstimatedCalls{next{cancellation forAlighting quay{name latitude longitude stopPlace{stopInterchangePriority}}}}
+   serviceJourneyEstimatedCalls{next{cancellation forAlighting quay{name latitude longitude stopPlace{id name parent{id name} stopInterchangePriority}}}}
   }
  }
 }`;
@@ -15,6 +15,62 @@ const busModes=['bus','coach','trolleybus'];
 
 const modesByType={bus:busModes,rail:['rail'],tram:['tram'],metro:['metro']};
 const modeLabels={bus:'Bus',rail:'Train',tram:'Tram',metro:'Metro'};
+const nearestQuery=`query Nearby($latitude:Float!,$longitude:Float!,$modes:[TransportMode!]!){
+ nearest(latitude:$latitude,longitude:$longitude,maximumDistance:50000,maximumResults:10,
+         filterByPlaceTypes:[quay],filterByModes:$modes){
+  edges{node{distance place{... on Quay{
+   stopPlace{id name latitude longitude transportMode parent{id name}}
+  }}}}
+ }
+}`;
+// A station can have separate child stops for individual platforms.
+function stationId(stop){
+ return stop?.parent?.name===stop?.name&&stop?.parent?.id?stop.parent.id:stop?.id
+}
+function stationPlace(stop){
+ const id=stationId(stop);
+ if(!/^NSR:StopPlace:\d+$/.test(id)||!stop?.name||typeof stop.name!=='string'||
+    !Number.isFinite(stop.latitude)||!Number.isFinite(stop.longitude))return null;
+ return {id,name:stop.name,latitude:stop.latitude,longitude:stop.longitude}
+}
+function closestBoard(edges){
+ let closest=null,distance=Infinity;
+ for(const {node} of edges){
+  const stop=node?.place?.stopPlace,place=stationPlace(stop);
+  if(!place||!Number.isFinite(node.distance)||node.distance>=distance)continue;
+  const mode=Object.keys(modesByType).find(type=>modesByType[type].some(m=>stop.transportMode?.includes(m)));
+  if(mode){
+   closest={place,mode};
+   distance=node.distance
+  }
+ }
+ return closest
+}
+
+const routeKey='kor.favoriteRoutes';
+function directRoute({rides}){
+ if(rides.length!==1)return null;
+ const {fromPlace,toPlace,mode}=rides[0];
+ const place=stationPlace(fromPlace.quay?.stopPlace);
+ const id=stationId(toPlace.quay?.stopPlace);
+ if(!place||!id||!toPlace.name)return null;
+ return {place,mode,destination:{id,name:toPlace.name}}
+}
+function routeIndex(items,{place,mode,destination}){
+ return items.findIndex(item=>item.place.id===place.id&&item.mode===mode&&item.destination.id===destination.id)
+}
+function parseRoutes(raw){
+ const routes=[];
+ try{
+  for(const item of JSON.parse(raw||'[]')){
+   const place=stationPlace(item?.place),destination=item?.destination;
+   if(!place||!Object.hasOwn(modesByType,item.mode)||!/^NSR:StopPlace:\d+$/.test(destination?.id)||
+      typeof destination.name!=='string'||!destination.name||routeIndex(routes,item)>=0)continue;
+   routes.push({place,mode:item.mode,destination})
+  }
+ }catch{}
+ return routes
+}
 function placeChoices(features,boards=false){
  const choices=[],seen=new Set();
  for(const feature of features){
@@ -120,7 +176,18 @@ function destinationOptions(rows,selected){
  return [...new Set([...available,...selected])].sort((a,b)=>a.localeCompare(b,'nb'))
   .map(name=>({name,available:available.has(name)}))
 }
-function matchingDepartures(rows,selected){
+function servesDestination(row,destination){
+ return row.onward.some(q=>stationId(q.stopPlace)===destination.id)
+}
+function routeSide(groups,destination,now){
+ // Prefer the next upcoming match over a departure still in its grace minute.
+ const matches=groups.map(group=>group.filter(row=>servesDestination(row,destination)));
+ const next=matches.map(group=>group.find(r=>r.expected>=now)?.expected??Infinity);
+ if(next[0]===Infinity&&next[1]===Infinity)return matches[0].length?0:matches[1].length?1:null;
+ return next[0]<=next[1]?0:1
+}
+function matchingDepartures(rows,selected,destination){
+ if(destination)return rows.filter(row=>servesDestination(row,destination)).slice(0,9);
  return (selected.size?rows.filter(r=>r.destinations.some(name=>selected.has(name))):rows).slice(0,9)
 }
 function displayedVia(row,selected){

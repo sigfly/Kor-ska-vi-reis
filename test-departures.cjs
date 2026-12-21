@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const source=require('node:fs').readFileSync('departures.js','utf8');
 const load=new Function('translate',source+
- ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices}');
+ ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices,closestBoard,directRoute,routeIndex,parseRoutes,routeSide}');
 const {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices}=load(s=>s);
 
 const now=Date.parse('2026-01-01T23:55:00+01:00');
@@ -100,3 +100,35 @@ const address={...feature,properties:{id:'KVE:1',name:'Gate 2'}};
 assert.deepEqual(placeChoices([feature,feature,address],true).map(c=>c.mode),['bus','rail','tram','metro']);
 assert.equal(placeChoices([feature,feature,address]).length,2);
 console.log('Stop and favorite checks passed');
+
+const {closestBoard,directRoute,routeIndex,parseRoutes,routeSide}=load(s=>s);
+const platform={...station,id:'NSR:StopPlace:10',parent:station};
+const edge=(distance,mode)=>({node:{distance,place:{stopPlace:{...platform,transportMode:[mode]}}}});
+assert.deepEqual(closestBoard([edge(30,'metro'),edge(10,'water'),edge(20,'tram')]),{place:station,mode:'tram'});
+assert.deepEqual(closestBoard([edge(3,'coach')]),{place:station,mode:'bus'});
+assert.equal(closestBoard([]),null);
+const destination={id:'NSR:StopPlace:2',name:'Hub'};
+const ride={mode:'rail',fromPlace:{quay:{stopPlace:platform}},toPlace:{name:'Hub',quay:{stopPlace:destination}}};
+const route=directRoute({rides:[ride]});
+assert.deepEqual(route,{place:station,mode:'rail',destination});
+assert.equal(directRoute({rides:[ride,ride]}),null);
+assert.equal(directRoute({rides:[]}),null);
+assert.equal(directRoute({rides:[{...ride,fromPlace:{name:'Centre'}}]}),null);
+assert.equal(routeIndex([route],{...route,mode:'bus'}),-1);
+assert.equal(routeIndex([route],{...route,destination:{...destination,id:'NSR:StopPlace:3'}}),-1);
+assert.deepEqual(parseRoutes(JSON.stringify([null,{},route,route,{...route,mode:'ferry'}])),[route]);
+assert.deepEqual(parseRoutes('bad JSON'),[]);
+
+// An intermediate stop is valid, a namesake or a skipped stop is not.
+const throughCall=call(300);
+const hub=throughCall.serviceJourneyEstimatedCalls.next[3];
+hub.quay.stopPlace={...destination,id:'NSR:StopPlace:20',parent:destination};
+const [through]=departureRows([throughCall],place,now);
+const [namesake]=departureRows([call(100)],place,now);
+hub.forAlighting=false;
+const [skipping]=departureRows([throughCall],place,now);
+assert.equal(routeSide([[namesake],[through]],destination,now),1);
+assert.equal(routeSide([[{...through,expected:now-1}],[through]],destination,now),1);
+assert.equal(routeSide([[skipping],[namesake]],destination,now),null);
+assert.deepEqual(matchingDepartures([namesake,through,skipping],new Set(['Hub']),destination),[through]);
+console.log('Closest stop and favorite route checks passed');

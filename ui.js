@@ -10,6 +10,12 @@ try{
  if(saved==='nb'||saved==='en')norwegianUI=saved==='nb'
 }catch{}
 const bokmal={
+ "Departure boards":"Avgangstavler","Closest stop":"Nærmeste stoppested",
+ "Finding the closest stop…":"Finner nærmeste stoppested …",
+ "No stops found nearby.":"Fant ingen stoppesteder i nærheten.",
+ "Location unavailable. Search for a stop instead.":"Posisjonen er utilgjengelig. Søk etter et stoppested.",
+ "Favorite route":"Favorittrute","Favorite routes":"Favorittruter",
+ "Choose “Favorite route” on a direct journey to save its departure board here.":"Velg «Favorittrute» på en direktereise for å lagre avgangstavlen her.",
  "Street":"Gate","Address":"Adresse",
  "Candidate trips":"Kandidatreiser",
  "Save a journey from your search results. It stays here until the first leg starts.":"Lagre et reiseforslag fra søket. Det blir liggende her til første etappe starter.",

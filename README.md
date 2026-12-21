@@ -6,6 +6,18 @@
 
 Åpne [index.html](index.html) med de øvrige filene i samme mappe. For posisjonstilgang anbefales HTTPS eller localhost. Har du Python, kan du kjøre `python -m http.server 8000 --bind 127.0.0.1` i prosjektmappen og åpne [appen lokalt](http://127.0.0.1:8000/). Appen trenger internettilgang. Det er ingen byggetrinn eller API-nøkler.
 
+## Avgangstavler
+
+Appen starter på **Avgangstavler**. Trykk på søkefeltet for å søke etter en holdeplass eller stasjon, eller velg **Nærmeste stoppested**. Knappen vises når nettleseren støtter posisjon og tilgangen ikke er blokkert. Appen ber om posisjon når du trykker. Den åpner tavlen for transportmiddelet ved nærmeste plattform innen 50 km, målt i luftlinje. Nettleseren kan bruke GPS, Wi-Fi eller andre posisjonskilder.
+
+**Favorittstopp** lagrer et stoppested, et transportmiddel og en retning. Trykk på stjernen på tavlen for å lagre inntil ni stopp.
+
+**Favorittruter** lagrer strekningen mellom to stopp med samme transportmiddel. Velg **Favorittrute** ved siden av **Lagre reise** på et reiseforslag uten bytter. Gange til og fra stoppene er tillatt. Trykk på ruten på startsiden for å åpne påstigningstavlen med filter for avstigningsstedet. Alle linjer med samme transportmiddel som betjener strekningen kan vises, også når reisen fortsetter forbi stoppet ditt. Trykk på den fylte stjernen for å fjerne ruten. Ruter beholdes uavhengig av kandidatreiser.
+
+Tavlen viser inntil ni avganger i valgt retning og henter nye estimater hvert 15. sekund mens den vises. Velg **Reisemål** for å filtrere på ett eller flere stopp underveis. Hver retning har et eget filter.
+
+Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunktet betyr kun rutetid. Nedtellingen blir rød ved null og vises i inntil ett minutt etter forventet avgang. Negativ tid bekrefter ikke at kjøretøyet har kjørt.
+
 ## Planlegg en reise
 
 1. Behold **Min posisjon** eller velg et treff for avreisestedet. Søk etter en adresse, et sted eller en holdeplass i **Til**. Sjekk kommunen og husnummeret. Et treff merket **Gate** viser til et punkt på gaten.
@@ -14,17 +26,11 @@
 4. Åpne en rad for å se gange, avgang, bytter, ventetid og ankomst. Tidene gjelder hele reisen, inkludert gange. Rutetider og sanntidsanslag kan endre seg.
 5. Velg **Lagre reise** for å beholde et forslag i **Kandidatreiser**. Tider er lagret slik de var ved søket. Reisen fjernes ved starten av første etappe, også når den er til fots. Hvis appen er lukket, ryddes listen neste gang den åpnes.
 
-## Avganger
-
-Søk etter et stoppested og velg transportmiddel. Tavlen viser inntil ni avganger i valgt retning og henter nye estimater hvert 15. sekund mens den vises. Stjernen lagrer stoppested, transportmiddel og retning blant inntil ni favoritter. Velg **Reisemål** for å filtrere på ett eller flere stopp underveis. Hver retning har et eget filter.
-
-Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunktet betyr kun rutetid. Nedtellingen blir rød ved null og vises i inntil ett minutt etter forventet avgang. Negativ tid bekrefter ikke at kjøretøyet har kjørt.
-
 ## Data og personvern
 
-[Entur Geocoder](https://developer.entur.org/pages-geocoder-api/) mottar søketekst etter en kort skrivepause. [Entur Journey Planner](https://developer.entur.org/pages-journeyplanner-journeyplanner/) mottar koordinatene for reisesøket eller stoppesteds-ID for avgangstavlen. Appen ber om posisjon først når du søker med **Min posisjon**.
+[Entur Geocoder](https://developer.entur.org/pages-geocoder-api/) mottar søketekst etter en kort skrivepause. [Entur Journey Planner](https://developer.entur.org/pages-journeyplanner-journeyplanner/) mottar koordinatene for reisesøket eller nærmeste stoppested, eller stoppesteds-ID for avgangstavlen. Appen ber om posisjon når du søker med **Min posisjon** eller bruker **Nærmeste stoppested**.
 
-Nettleseren lagrer språkvalg, favorittstopp og kandidatreiser lokalt. Kandidatreiser kan inneholde valgte adresser, holdeplasser og tider. Appen lagrer ikke GPS-koordinatene til **Min posisjon**. Ved blokkert lagring virker favoritter og kandidatreiser så lenge siden er åpen.
+Nettleseren lagrer språkvalg, favorittstopp, favorittruter og kandidatreiser lokalt. Kandidatreiser kan inneholde valgte adresser, holdeplasser og tider. Appen lagrer ikke GPS-koordinatene dine. Ved blokkert lagring virker favoritter og kandidatreiser så lenge siden er åpen.
 
 ## Tester
 

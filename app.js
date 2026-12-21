@@ -42,6 +42,7 @@ function makeField(id,initial=null){
  function select(choice){
   if(boards){
    set(choice.place);
+   input.blur();
    openBoard(choice)
   }else{
    resetSearch();
@@ -110,6 +111,7 @@ function makeField(id,initial=null){
   paint();suggest()
  };
  input.onfocus=()=>{
+  if(boards)cancelNearby();
   if(place)input.select();
   suggest()
  };
@@ -146,12 +148,13 @@ function view(stations,candidates=false){
  $('candidateTab').setAttribute('aria-pressed',candidates);
  $('candidates').hidden=!candidates;
  $('saved').hidden=candidates;
+ $('savedRoutes').hidden=!stations;
  $('stations').hidden=!stations;
  $('planner').hidden=stations||candidates;
  $('findStop').hidden=stations;
- if(stations)$('stop').focus()
+ if(!stations)cancelNearby()
 }
-$('plannerTab').onclick=()=>view(false);
+$('plannerTab').onclick=$('findRoute').onclick=()=>view(false);
 $('candidateTab').onclick=()=>{pruneTrips();view(false,true)};
 $('boardTab').onclick=$('findStop').onclick=()=>view(true);
 $('swap').onclick=()=>{
@@ -186,6 +189,53 @@ function locate(){
   },reject,{enableHighAccuracy:true,maximumAge:30000,timeout:12000})
  })
 }
+
+const closest=$('closest');
+let nearbyRequest,nearbyMessage='';
+function nearbyStatus(message){
+ nearbyMessage=message;
+ $('nearbyStatus').textContent=translate(message)
+}
+function cancelNearby(){
+ nearbyRequest?.abort();
+ nearbyRequest=null;
+ closest.disabled=false;
+ nearbyStatus('')
+}
+if(window.isSecureContext&&navigator.geolocation){
+ closest.hidden=false;
+ // A permission check does not prompt. Request a position only on a tap.
+ navigator.permissions?.query({name:'geolocation'}).then(permission=>{
+  const update=()=>{closest.hidden=permission.state==='denied'};
+  permission.onchange=update;
+  update()
+ }).catch(()=>{})
+}
+closest.onclick=async()=>{
+ const controller=nearbyRequest=new AbortController();
+ closest.disabled=true;
+ nearbyStatus('Finding your location…');
+ let point;
+ try{
+  point=await locate();
+  if(controller!==nearbyRequest)return;
+  nearbyStatus('Finding the closest stop…');
+  const modes=Object.values(modesByType).flat();
+  const {nearest}=await journeyQuery(nearestQuery,{...point,modes},controller);
+  if(controller!==nearbyRequest)return;
+  const item=closestBoard(nearest.edges);
+  if(!item)return nearbyStatus('No stops found nearby.');
+  stopField.set(item.place);
+  openBoard(item)
+ }catch{
+  if(controller===nearbyRequest)nearbyStatus(point?'Search unavailable. Try again.':'Location unavailable. Search for a stop instead.')
+ }finally{
+  if(controller===nearbyRequest){
+   nearbyRequest=null;
+   closest.disabled=false
+  }
+ }
+};
 $('journey').onsubmit=async event=>{
  event.preventDefault();
  resetSearch();
@@ -298,16 +348,71 @@ function renderList(list,routes,saved){
    '<span class="lines">'+r.rides.map(badge).join(icon('chevron'))+'</span>'+
    '<span class="changes">'+changes+'</span>'+
    '<span class="walking">'+icon('walk')+distance(r.walk)+' · '+duration(r.walkingTime)+'</span>'+
-   icon('chevron')+'</summary>'+tripDetails(r)+'</details><button class="storeTrip"></button></article>'
+   icon('chevron')+'</summary>'+tripDetails(r)+'</details><div class="tripActions"><button class="storeTrip"></button></div></article>'
  }).join('');
  routes.forEach((route,i)=>{
   const row=list.children[i],button=row.querySelector('button');
   row.querySelector('details').routeKey=route.key;
   button.onclick=()=>toggleTrip(route);
   button.route=route;
-  setButton(button,saved)
+  setButton(button,saved);
+  const direct=!saved&&directRoute(route);
+  if(direct){
+   const star=document.createElement('button');
+   star.className='storeRoute';
+   star.route=direct;
+   star.onclick=()=>toggleRoute(direct);
+   updateRouteButton(star);
+   button.after(star)
+  }
  })
 }
+let favoriteRoutes=[],routesTemporary=false;
+function updateRouteButton(button){
+ const active=routeIndex(favoriteRoutes,button.route)>=0;
+ button.setAttribute('aria-pressed',active);
+ button.innerHTML=icon('starIcon')+translate('Favorite route');
+ button.title=translate(active?'Remove from favorites':'Favorite route')
+}
+function toggleRoute(route){
+ const index=routeIndex(favoriteRoutes,route);
+ if(index>=0)favoriteRoutes.splice(index,1);
+ else favoriteRoutes.push(route);
+ try{
+  localStorage.setItem(routeKey,JSON.stringify(favoriteRoutes));
+  routesTemporary=false
+ }catch{routesTemporary=true}
+ listRoutes()
+}
+function listRoutes(){
+ $('routeEmpty').hidden=!!favoriteRoutes.length;
+ $('routeNote').textContent=routesTemporary?translate('Storage unavailable. Favorites last only while this page is open.'):'';
+ $('routeList').replaceChildren(...favoriteRoutes.map((route,i)=>{
+  const {place,mode,destination}=route;
+  const label=place.name+' → '+destination.name;
+  const row=document.createElement('div');
+  row.innerHTML='<button class="favoriteLink">'+modeIcon(mode)+'<span><b>'+esc(label)+'</b><small>'+
+   translate(modeLabels[mode])+'</small></span>'+icon('chevron')+'</button>'+
+   '<button class="unstar">'+icon('starIcon')+'</button>';
+  row.firstElementChild.onclick=()=>openBoard(route);
+  const remove=row.lastElementChild;
+  remove.title=translate('Remove from favorites');
+  remove.setAttribute('aria-label',remove.title+' · '+label+' · '+translate(modeLabels[mode]));
+  remove.onclick=()=>{
+   toggleRoute(route);
+   ($('routeList').children[Math.min(i,favoriteRoutes.length-1)]?.firstElementChild||$('findRoute')).focus()
+  };
+  return row
+ }));
+ for(const button of $('routes').querySelectorAll('.storeRoute'))updateRouteButton(button)
+}
+try{favoriteRoutes=parseRoutes(localStorage.getItem(routeKey))}catch{routesTemporary=true}
+listRoutes();
+window.addEventListener('storage',event=>{
+ if(event.key!==routeKey&&event.key!==null)return;
+ favoriteRoutes=parseRoutes(event.newValue);
+ listRoutes()
+});
 function renderTrips(){
  renderCandidates();
  if(!answer)return;
@@ -385,6 +490,8 @@ $('language').onchange=()=>{
   else field.hide()
  }
  showStatus(message);
+ nearbyStatus(nearbyMessage);
  listFavorites();
+ listRoutes();
  renderTrips()
 };

@@ -75,15 +75,20 @@ main.wrap{width:min(100% - 48px,820px);flex:1;padding-block:clamp(24px,5vh,58px)
 h2{font-size:21px;gap:10px;letter-spacing:-.02em}
 #boardTitle{display:block}
 .transfer{display:flex;gap:8px;background:#163253;color:#bce9ff;font-weight:600;font-size:15px}
-#saved,#results{margin-top:36px;border-top:1px solid var(--border);padding-top:24px}
+.stationControls{display:flex;align-items:center;gap:18px}
+.stationControls .endpoints{flex:1;min-width:0}
+#closest{min-height:50px}
+#nearbyStatus:not(:empty),#routeNote:not(:empty){margin-top:12px;color:#ffe3a2}
+#saved,#results,#savedRoutes{margin-top:36px;border-top:1px solid var(--border);padding-top:24px}
+#savedRoutes h2 svg{color:var(--bus)}
 #saved h2 svg,.unstar svg{color:#ffda55}
 #favoriteCount{font-size:14px;color:var(--muted);margin-left:auto;font-weight:500}
-#favoriteEmpty,#candidateEmpty,#candidateList p{margin-top:12px;color:var(--muted);font-size:15px}
-#favoriteEmpty{gap:12px;justify-content:space-between;flex-wrap:wrap}
-#findStop{color:var(--tram);padding:8px 0}
-#findStop svg{width:17px}
-#favoriteList:not(:empty),#routes,#candidateList:not(:empty){margin-top:18px}
-#favoriteList>div{border-top:1px solid var(--border)}
+#favoriteEmpty,#routeEmpty,#candidateEmpty,#candidateList p{margin-top:12px;color:var(--muted);font-size:15px}
+#favoriteEmpty,#routeEmpty{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#findStop,#findRoute{color:var(--tram);padding:8px 0}
+#findStop svg,#findRoute svg{width:17px}
+#favoriteList:not(:empty),#routeList:not(:empty),#routes,#candidateList:not(:empty){margin-top:18px}
+#favoriteList>div,#routeList>div{display:flex;align-items:center;border-top:1px solid var(--border)}
 .favoriteLink{flex:1;text-align:left;padding:14px;gap:14px;overflow-wrap:anywhere}
 .favoriteLink>svg{margin-left:auto}
 .unstar{padding:15px}
@@ -109,8 +114,11 @@ summary strong svg{color:var(--muted);width:18px}
 .walking{grid-area:2/2/3/4}
 summary>svg{grid-area:1/4/3/5}
 details[open] summary>svg{transform:rotate(90deg)}
-.storeTrip{margin:0 16px 14px;color:var(--tram);font-size:14px;padding:8px 12px;border:1px solid var(--border)}
-.storeTrip svg{width:17px;height:17px}
+.tripActions{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px}
+.tripActions button{color:var(--tram);font-size:14px;padding:8px 12px;border:1px solid var(--border);min-height:42px}
+.tripActions svg{width:17px;height:17px}
+.tripActions .storeRoute{color:#ffda55}
+.storeRoute[aria-pressed=true] svg{fill:currentColor}
 .storeTrip[aria-pressed=true]{color:var(--bus)}
 .storeTrip[aria-pressed=true] svg{fill:currentColor}
 ol{margin:0 16px 10px;padding:0;list-style:none}
@@ -142,7 +150,8 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
  #submit{min-width:0;gap:10px;padding:12px 16px;font-size:16px}
  .timeChoice select{min-width:0;font-size:15px;padding-inline:36px 3px}
  .timeChoice svg{left:9px}
- #saved,#results{margin-top:25px;padding-top:19px}
+ #saved,#results,#savedRoutes{margin-top:25px;padding-top:19px}
+ .stationControls{flex-direction:column;align-items:stretch;gap:14px}
 }
 @media(max-width:580px){
  h1{font-size:clamp(23px,6.4vw,33px)}
@@ -163,7 +172,7 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
  #modes button{height:47px;flex-direction:column;gap:1px;font-size:12px}
  h2{font-size:19px}
  footer{font-size:12px}
- #favoriteEmpty{gap:4px}
+ #favoriteEmpty,#routeEmpty{gap:4px}
  summary{grid-template-columns:1fr auto 18px;gap:9px;padding:14px 10px}
  summary strong{font-size:16px;gap:4px}
  .duration{font-size:15px}
@@ -174,9 +183,12 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
  li{grid-template-columns:1fr;font-size:14px}
  ol{margin-inline:8px}
  .point{gap:7px}
- .storeTrip{margin:0 10px 12px}
+ .tripActions{padding:0 10px 12px;gap:6px}
+ .tripActions button{font-size:13px;padding-inline:8px;gap:5px}
 }
 @media(max-width:375px){
+ nav button{font-size:11px}
+ .tripActions button{padding-inline:6px;font-size:12px}
  #now{display:none}
  .wrap,main.wrap{width:calc(100% - 24px)}
  #submit{padding-inline:9px;gap:5px;font-size:15px}

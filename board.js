@@ -81,6 +81,11 @@ $('filterDestinations').onclick=()=>{
 };
 function applyDestinations(selected){
  const state=activeBoard;
+ if(state.routeSide===state.side){
+  state.destination=null;
+  state.routeSide=null;
+  state.findDirection=false
+ }
  state.filters[state.side]=selected;
  destinationFilter.close();
  $('boardScroll').scrollTop=0;
@@ -91,12 +96,13 @@ $('applyDestinations').onclick=()=>applyDestinations(checkedDestinations());
 $('allDestinations').onclick=()=>applyDestinations(new Set());
 function paintBoard(state,now){
  const available=state.groups[state.side].filter(r=>onBoard(r.expected,now));
- const selected=state.filters[state.side],rows=matchingDepartures(available,selected);
+ const target=state.routeSide===state.side?state.destination:null;
+ const selected=state.filters[state.side],rows=matchingDepartures(available,selected,target);
  const canReverse=state.groups[1-state.side].some(r=>onBoard(r.expected,now));
  state.visible=rows;
  state.day=osloDay(now);
  departures.innerHTML=rows.map(r=>boardRow(r,now,state.rail,selected)).join('');
- $('direction').textContent=directionText(available,state.axis,state.side);
+ $('direction').textContent=target?translate('To')+' '+target.name:directionText(available,state.axis,state.side);
  const button=$('filterDestinations');
  button.disabled=!selected.size&&!available.some(r=>r.destinations.length);
  button.classList.toggle('active',!!selected.size);
@@ -138,7 +144,13 @@ async function refreshBoard(state){
   const calls=stopPlace.estimatedCalls,now=Date.now();
   const rows=departureRows(calls,place,now,state.groups?.flat());
   const {axis,groups}=splitDirections(rows,rail,state.axis);
-  if(!state.axis&&rows.length){
+  if(state.findDirection){
+   const side=routeSide(groups,state.destination,now);
+   state.side=state.routeSide=side??0;
+   state.findDirection=side===null;
+   state.filters=[new Set(),new Set()];
+   state.filters[state.side].add(state.destination.name)
+  }else if(!state.axis&&rows.length){
    const next=rows.find(r=>r.expected>=now)||rows[0];
    state.side=groups[0].includes(next)?0:1
   }
@@ -203,7 +215,7 @@ function listFavorites(){
   remove.setAttribute('aria-label',remove.title+' · '+place.name+' · '+translate(modeLabels[mode]));
   remove.onclick=()=>{
    favorites.splice(i,1);saveFavorites();listFavorites();
-   ($('favoriteList').children[Math.min(i,favorites.length-1)]?.firstElementChild||$('stop')).focus()
+   ($('favoriteList').children[Math.min(i,favorites.length-1)]?.firstElementChild||$('boardTab')).focus()
   };
   return row
  }))
@@ -215,10 +227,11 @@ window.addEventListener('storage',event=>{
  listFavorites()
 });
 function openBoard(item){
- const previous=favorites[favoriteIndex(favorites,item)];
- const {place,mode}=item,rail=mode==='rail';
- const state=activeBoard={place,mode,rail,limit:48,axis:previous?.axis,side:previous?.side,
-  filters:[new Set(),new Set()]};
+ cancelNearby();
+ const previous=item.destination?null:favorites[favoriteIndex(favorites,item)];
+ const {place,mode,destination}=item,rail=mode==='rail';
+ const state=activeBoard={place,mode,rail,destination,limit:destination?144:48,axis:previous?.axis,side:previous?.side,
+  findDirection:!!destination,filters:[new Set(),new Set()]};
  $('favoriteNotice').textContent='';
  updateStar();
  board.className=mode;
@@ -243,6 +256,7 @@ function openBoard(item){
 }
 $('reverse').onclick=()=>{
  const state=activeBoard;
+ state.findDirection=false;
  state.side=1-state.side;
  $('boardScroll').scrollTop=0;
  paintBoard(state,Date.now())

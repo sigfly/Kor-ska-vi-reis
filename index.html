@@ -42,13 +42,13 @@
   </div>
  </div>
  <nav><div class="wrap">
-  <button id="plannerTab" aria-pressed="true" aria-controls="planner"><svg aria-hidden="true"><use href="#route"/></svg>Plan journey</button>
-  <button id="boardTab" aria-pressed="false" aria-controls="stations"><svg aria-hidden="true"><use href="#tableIcon"/></svg>Departures</button>
+  <button id="boardTab" aria-pressed="true" aria-controls="stations"><svg aria-hidden="true"><use href="#tableIcon"/></svg>Departure boards</button>
+  <button id="plannerTab" aria-pressed="false" aria-controls="planner"><svg aria-hidden="true"><use href="#route"/></svg>Plan journey</button>
   <button id="candidateTab" aria-pressed="false" aria-controls="candidates"><svg aria-hidden="true"><use href="#bookmark"/></svg>Candidate trips<span id="candidateCount"></span></button>
  </div></nav>
 </header>
 <main class="wrap">
- <section id="planner">
+ <section id="planner" hidden>
   <form id="journey">
    <div class="endpoints">
     <div class="field from">
@@ -88,13 +88,17 @@
    <div id="routes"></div>
   </section>
  </section>
- <section id="stations" hidden>
+ <section id="stations">
+  <div class="stationControls">
   <div class="endpoints"><div class="field stop">
       <label for="stop">Departure board</label>
       <input id="stop" type="text" placeholder="Search stops and stations" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stopOptions">
       <button type="button" class="clear" aria-label="Clear" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
       <div class="options" id="stopOptions" role="listbox" aria-label="Departure board" hidden></div>
      </div></div>
+   <button id="closest" class="primary" hidden><svg aria-hidden="true"><use href="#gps"/></svg>Closest stop</button>
+  </div>
+  <p id="nearbyStatus" role="status"></p>
  </section>
  <section id="candidates" hidden>
   <h2>Candidate trips</h2>
@@ -106,11 +110,20 @@
   <h2><svg aria-hidden="true"><use href="#starIcon"/></svg>Favorite stops <small id="favoriteCount"></small></h2>
   <div id="favoriteEmpty">
    <p>Tap the star on a departure board to save a stop and direction here.</p>
-   <button id="findStop">Find a stop<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+   <button id="findStop" hidden>Find a stop<svg aria-hidden="true"><use href="#chevron"/></svg></button>
   </div>
   <p id="storageNote" hidden>Storage unavailable. Favorites last only while this page is open.</p>
   <div id="favoriteList"></div>
  </section>
+ <section id="savedRoutes">
+  <h2><svg aria-hidden="true"><use href="#route"/></svg>Favorite routes</h2>
+  <div id="routeEmpty">
+   <p>Choose “Favorite route” on a direct journey to save its departure board here.</p>
+   <button id="findRoute">Plan journey<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  </div>
+  <div id="routeList"></div>
+ </section>
+ <p id="routeNote" role="status"></p>
 </main>
 <footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><span>Norwegian time</span></div></footer>
 <dialog id="board" aria-labelledby="boardTitle">
