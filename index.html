@@ -145,7 +145,7 @@
  <p id="candidateNote" role="status"></p>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v10</small><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v11</small><span>Norwegian time</span></div></footer>
 <dialog id="settings" aria-labelledby="settingsTitle">
  <form method="dialog" class="guideHead">
   <h2 id="settingsTitle">Settings</h2>
@@ -153,12 +153,20 @@
  </form>
  <div class="preferences">
   <label class="setting">Show ticket booking button<input type="checkbox" id="ticketEnabled" role="switch" aria-describedby="ticketHint" autocomplete="off"></label>
-  <p id="ticketHint">Search Entur for AKT and Ruter journeys, and trains run by Vy and SJ Nord. Choose the departure in Entur.</p>
-  <div id="enturPreference" hidden>
-   <label><input type="checkbox" id="enturInstalled" aria-describedby="enturHint" autocomplete="off">I have the Entur app</label>
-   <p id="enturHint">Your phone normally opens Entur in the app or on the web. Tick this box for separate app and website buttons.</p>
-  </div>
+  <p id="ticketHint">Select your departure and buy your ticket in Entur. Availability varies by route and departure.</p>
   <p id="ticketStorage" hidden>Settings only last while this page is open.</p>
+  <section id="ticketPartners" aria-labelledby="operatorsTitle">
+   <h3 id="operatorsTitle">Entur ticket partners</h3>
+   <dl>
+    <dt>Local and regional transport</dt>
+    <dd>AKT, AtB, Brakar, Farte, FRAM, Innlandstrafikk, Kolumbus, Reis Nordland, Ruter, Skyss, Snelandia, Svipper, VKT, Østfold kollektivtrafikk</dd>
+    <dt>Trains</dt>
+    <dd>Flåmsbana, Go-Ahead Norge, SJ Nord, Snälltåget, Vy (Vy Tog, Vy Gjøvikbanen, Vy Tåg)</dd>
+    <dt>Coach and airport bus services</dt>
+    <dd>FlixBus, Flybussen Connect, NOR-WAY Bussekspress, Vy Buss</dd>
+   </dl>
+   <p>Entur sells tickets for selected boat, coach and airport bus routes. We hide the button where ticket sales are unconfirmed.</p>
+  </section>
  </div>
 </dialog>
 <dialog id="ticketDialog" aria-labelledby="ticketTitle">
@@ -170,8 +178,7 @@
   <strong id="ticketStops"></strong>
   <p id="ticketDeparture"></p>
   <p>Check the departure, stops and ticket validity before paying. Entur shows a new search.</p>
-  <p id="ticketError" role="status"></p>
-  <div id="ticketLinks"></div>
+  <a id="ticketLink" target="_blank" rel="noopener noreferrer">Go to Entur to buy tickets</a>
  </div>
 </dialog>
 <dialog id="appHelp" aria-labelledby="helpTitle">
@@ -230,7 +237,7 @@
    </details>
    <details name="faq">
     <summary>Do I need the Entur app?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-    <p>No. Tap View in Entur. Your phone can open the app if installed or use the website. For separate buttons, tick “I have the Entur app” in Settings. If Android reports a failed launch, the box is cleared and the search opens on the web.</p>
+    <p>No. Tap “Go to Entur to buy tickets”. Your phone can open the Entur app if installed. Otherwise the search opens in your browser.</p>
    </details>
    <details name="faq">
     <summary>How do I find a train station?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
