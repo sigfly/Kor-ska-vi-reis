@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict');
+const {test}=require('node:test');
 const source=require('node:fs').readFileSync('departures.js','utf8');
 const load=new Function('translate',source+
- ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices,closestBoard,directRoute,routeIndex,parseRoutes,routeSide,destinationStop}');
+ ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices,plannerChoices,closestBoard,directRoute,routeIndex,parseRoutes,routeSide,destinationStop}');
 const {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices}=load(s=>s);
 
 const now=Date.parse('2026-01-01T23:55:00+01:00');
@@ -108,6 +109,41 @@ assert.deepEqual(placeChoices([interchange],true).map(c=>c.mode),['bus','water']
 const harbor={place:station,mode:'water'};
 assert.deepEqual(parseFavorites(JSON.stringify([bus,harbor,harbor])),[bus,harbor]);
 console.log('Stop and favorite checks passed');
+
+const {plannerChoices}=load(s=>s);
+const osloS={...feature,properties:{...station,name:'Oslo S',mode:[{bus:'railReplacementBus'},{rail:null}]}};
+test('Planner finds train stations by Norwegian and English names',async()=>{
+ for(const text of ['Oslo togstasjon','Oslo jernbanestasjon','Oslo train station','Railway station Oslo','Train station Oslo']){
+  const results=await plannerChoices(text,async query=>{
+   assert.deepEqual(query,{text:'Oslo',layers:'venue',categories:'railStation'});
+   return [osloS]
+  });
+  assert.equal(results[0].kind,'Train station');
+  assert.equal(results[0].place.name,'Oslo S')
+ }
+ assert.deepEqual(placeChoices([osloS],true).map(c=>c.mode),['bus','rail'])
+});
+test('Generic station searches keep other modes and deduplicate shared results',async()=>{
+ const metro={...feature,properties:{...station,name:'Other station',category:['metroStation']}};
+ const results=await plannerChoices('Oslo stasjon',async query=>query.categories?[osloS]:[metro,osloS]);
+ assert.deepEqual(results.map(c=>c.place.name),['Oslo S','Other station']);
+ const partial=await plannerChoices('Oslo station',async query=>{
+  if(query.categories)throw Error('Unavailable');
+  return [metro]
+ });
+ assert.deepEqual(partial.map(c=>c.place.name),['Other station']);
+ await assert.rejects(plannerChoices('Oslo station',async()=>{throw Error('Offline')}),/Offline/)
+});
+test('Planner surfaces an exact station match without filtering out addresses',async()=>{
+ const ski={...feature,properties:{...station,name:'Ski stasjon',category:['railStation']}};
+ const results=await plannerChoices('Ski',async query=>{
+  assert.deepEqual(query,{text:'Ski'});
+  return [...Array.from({length:12},(_,i)=>({...address,properties:{name:'Skiveien '+i,category:['vegadresse']}})),ski]
+ });
+ assert.equal(results.length,10);
+ assert.equal(results[0].kind,'Train station');
+ assert.equal(results[1].kind,'Address')
+});
 
 const {closestBoard,directRoute,routeIndex,parseRoutes,routeSide}=load(s=>s);
 const platform={...station,id:'NSR:StopPlace:10',parent:station};

@@ -77,6 +77,29 @@ function parseRoutes(raw){
  }catch{}
  return routes
 }
+// Entur indexes names like "Oslo S" but can return no results for "Oslo togstasjon".
+async function plannerChoices(text,lookup){
+ const railTerm=/(?:^|\s)(?:(?:tog|jernbane)stasjon(?:en)?|(?:train|railway|rail) station|tog|train)(?:$|\s)/i;
+ const railName=text.replace(railTerm,' ').trim();
+ const name=railName.replace(/\s+(?:stasjon|station)$/i,'').trim();
+ const queries=[];
+ if(!name||railName===text)queries.push({text});
+ // A generic "station" may also refer to a metro or bus stop. Keep both searches.
+ if(name&&name!==text)queries.push({text:name,layers:'venue',categories:'railStation'});
+ const results=await Promise.allSettled(queries.map(lookup));
+ const available=results.filter(r=>r.status==='fulfilled');
+ if(!available.length)throw results[0].reason;
+ const items=placeChoices(available.flatMap(r=>r.value));
+ // Keep exact place names, then the matching station ahead of partial matches.
+ const key=name.toLowerCase();
+ function rank(item){
+  const title=item.place.name.toLowerCase();
+  if(title===text.toLowerCase())return 0;
+  if(item.types.includes('rail')&&(title===key||title===key+' stasjon'||title===key+' s'))return 1;
+  return 2
+ }
+ return items.sort((a,b)=>rank(a)-rank(b)).slice(0,10)
+}
 function placeChoices(features,boards=false){
  const choices=[],seen=new Set();
  for(const feature of features){
@@ -95,7 +118,7 @@ function placeChoices(features,boards=false){
    const key=[p.name,latitude,longitude,mode].join('|');
    if(seen.has(key))continue;
    seen.add(key);
-   const kind=stop?'Stop':p.category?.includes('street')?'Street':p.category?.includes('vegadresse')?'Address':'Place';
+   const kind=types.includes('rail')?'Train station':stop?'Stop':p.category?.includes('street')?'Street':p.category?.includes('vegadresse')?'Address':'Place';
    choices.push({place,mode,types,kind})
   }
  }

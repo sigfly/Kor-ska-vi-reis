@@ -62,7 +62,8 @@ function makeField(id,initial=null){
    option.setAttribute('role','option');
    option.setAttribute('aria-selected','false');
    const kind=translate(mode?modeLabels[mode]:item.kind);
-   const symbol=p.gps?icon('gps'):mode?modeIcon(mode):types?.length?modeIcon(types[0]):icon('pin');
+   const primary=mode||(types?.includes('rail')?'rail':types?.[0]);
+   const symbol=p.gps?icon('gps'):primary?modeIcon(primary):icon('pin');
    option.innerHTML=symbol+'<span>'+esc(p.gps?placeLabel(p):p.name)+(p.gps?'':'<small>'+esc([kind,p.region].filter(Boolean).join(' · '))+'</small>')+'</span>';
    option.onmousedown=e=>e.preventDefault();
    option.onclick=()=>select(item);
@@ -80,16 +81,18 @@ function makeField(id,initial=null){
  async function search(text){
   const controller=pending=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),10000);
-  const params=new URLSearchParams({text,lang:'no','boundary.country':'NOR',multiModal:'parent',size:boards?20:10});
-  if(boards)params.set('layers','venue');
-  try{
+  async function lookup(query){
+   const params=new URLSearchParams({...query,lang:'no','boundary.country':'NOR',multiModal:'parent',size:20});
    const response=await fetch('https://api.entur.io/geocoder/v1/autocomplete?'+params,{
     headers:{'ET-Client-Name':clientName},signal:controller.signal
    });
    if(!response.ok)throw Error('HTTP '+response.status);
    const {features}=await response.json();
+   return features
+  }
+  try{
+   const items=boards?placeChoices(await lookup({text,layers:'venue'}),true):await plannerChoices(text,lookup);
    if(controller!==pending)return;
-   const items=placeChoices(features,boards);
    show(items,items.length?'':'No results')
   }catch{
    if(controller===pending)show([],'Search unavailable. Try again.')

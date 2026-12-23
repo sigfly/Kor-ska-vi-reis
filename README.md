@@ -33,6 +33,8 @@ Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunk
 
 ## Planlegg en reise
 
+I **Fra** og **Til** kan du søke etter «Oslo S», «Kristiansand togstasjon» eller «Bergen train station». Togstasjoner vises med togikon og teksten **Togstasjon**, også når stasjonen har bussholdeplass.
+
 1. Behold **Min posisjon** eller velg et treff for avreisestedet. Søk etter en adresse, et sted eller en holdeplass i **Til**. Sjekk kommunen og husnummeret. Et treff merket **Gate** viser til et punkt på gaten.
 2. Velg **Reis nå**, **Avreise** eller **Ankomst**. Dato og tid følger norsk tid. Buss, trikk, T-bane, tog og ferge er valgt fra start. **Ferge** dekker både bilferger og passasjerbåter, inkludert hurtigbåter. Reisesøket gjelder passasjerer til fots. Trykk på et transportmiddel for å ta det ut av søket.
 3. Trykk **Finn reiser**. Appen velger inntil fem forslag fra Entur. Ved få avganger går søket utover den første timen, eller bakover i tid ved valgt ankomst. Søket følger inntil fem resultatsider. Det kan komme færre enn fem forslag.
