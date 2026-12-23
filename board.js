@@ -113,6 +113,7 @@ function paintBoard(state,now){
  state.visible=rows;
  state.day=osloDay(now);
  departures.innerHTML=rows.map(r=>boardRow(r,now,state.rail,selected,destination)).join('');
+ window.ticketActions?.board(state,rows,destination,now);
  $('stopColumn').textContent=destination?translate('Expected arrival'):'Via';
  $('direction').textContent=destination?translate('To')+' '+destination.name:directionText(available,state.axis,state.side);
  const button=$('filterDestinations');

@@ -366,6 +366,7 @@ function renderList(list,routes,saved){
    updateRouteButton(star);
    button.after(star)
   }
+  window.ticketActions?.trip(button.parentElement,route)
  })
 }
 let favoriteRoutes=[],routesTemporary=false;
@@ -461,6 +462,7 @@ function toggleTrip(route){
 }
 function pruneTrips(){
  const now=Date.now();
+ window.ticketActions?.expire(now);
  if(candidates[0]?.start<=now){
   candidates=candidates.filter(r=>r.start>now);
   persistTrips();

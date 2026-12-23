@@ -17,11 +17,13 @@
  <script defer src="ui.js"></script>
  <script defer src="departures.js"></script>
  <script defer src="journeys.js"></script>
+ <script defer src="tickets.js"></script>
  <script defer src="board.js"></script>
  <script defer src="app.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ticketIcon" viewBox="0 0 24 24"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></symbol>
 <symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol>
 <symbol id="railSign" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M5 7h14M9 14h.5m5 0h.5M9 18l-3 4m9-4 3 4M8 20h8"/></symbol>
 <symbol id="busSign" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16M8 16h.5m7 0h.5M7 19v2m10-2v2M2 9v2m20-2v2"/></symbol>
@@ -50,9 +52,14 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Install
    </button>
    <label class="locale"><svg aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><option value="nb">Norsk</option><option value="en">English</option></select></label>
+   <div class="toolIcons">
    <button id="showHelp" type="button" aria-label="How to use the app" title="How to use the app" aria-haspopup="dialog" aria-controls="appHelp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
    </button>
+   <button id="showSettings" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.3 10 2h4l.5 2.3 2.1 1.2 2.3-.7 2 3.5-1.8 1.6v4.2l1.8 1.6-2 3.5-2.3-.7-2.1 1.2L14 22h-4l-.5-2.3-2.1-1.2-2.3.7-2-3.5 1.8-1.6V9.9L3.1 8.3l2-3.5 2.3.7Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+   </button>
+   </div>
   </div>
  </div>
  <nav><div class="wrap">
@@ -138,7 +145,38 @@
  <p id="candidateNote" role="status"></p>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v8</small><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v9</small><span>Norwegian time</span></div></footer>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <form method="dialog" class="guideHead">
+  <h2 id="settingsTitle">Settings</h2>
+  <button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+ </form>
+ <div class="preferences">
+  <label class="setting">Show ticket booking button<input type="checkbox" id="ticketEnabled" role="switch" aria-describedby="ticketHint" autocomplete="off"></label>
+  <p id="ticketHint">Search Entur for AKT and Ruter journeys, and trains run by Vy and SJ Nord. Choose the departure in Entur.</p>
+  <fieldset id="ticketApps" hidden>
+   <legend>Apps installed on this device</legend>
+   <label><input type="checkbox" id="enturInstalled" autocomplete="off">Entur</label>
+   <label><input type="checkbox" id="ruterInstalled" autocomplete="off">Ruter</label>
+   <p>Only tick apps you have installed. You can always use Entur on the web. Ruter opens without a selected journey.</p>
+  </fieldset>
+  <p id="ticketStorage" hidden>Settings only last while this page is open.</p>
+  <p id="settingsError" role="status"></p>
+ </div>
+</dialog>
+<dialog id="ticketDialog" aria-labelledby="ticketTitle">
+ <form method="dialog" class="guideHead">
+  <h2 id="ticketTitle">Tickets</h2>
+  <button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+ </form>
+ <div class="preferences">
+  <strong id="ticketStops"></strong>
+  <p id="ticketDeparture"></p>
+  <p>Check the departure, stops and ticket validity before paying. Entur shows a new search.</p>
+  <p id="ticketError" role="status"></p>
+  <div id="ticketLinks"></div>
+ </div>
+</dialog>
 <dialog id="appHelp" aria-labelledby="helpTitle">
  <form method="dialog" class="guideHead">
   <h2 id="helpTitle">How to use the app</h2>
@@ -178,12 +216,25 @@
    <h3><svg aria-hidden="true"><use href="#globe"/></svg>On your device</h3>
    <ul>
     <li>Use the language menu at the top. If Install is available, tap it to add the app to your home screen.</li>
+    <li>Turn on the ticket button in Settings (the gear). On a departure board, select one destination first.</li>
     <li>Favorites stay on this device. On iPhone, save them in the installed app.</li>
     <li>Search and live departures need an internet connection. All times are Norwegian local time.</li>
    </ul>
   </section>
   <section id="questions">
    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.6-2 2.8m0 3h.01"/></svg>Questions and answers</h3>
+   <details name="faq">
+    <summary>Why is there no ticket button?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>It is off by default. Once enabled, it appears for upcoming journeys with supported services and known stops. For a departure board, choose one destination or open a favorite route.</p>
+   </details>
+   <details name="faq">
+    <summary>Does the ticket button buy a ticket?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>No. Select your departure in Entur and check the price. Not every departure has tickets available.</p>
+   </details>
+   <details name="faq">
+    <summary>What if the app does not open?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Choose View on Entur.no. If Android reports a failed launch, the app is unchecked automatically. On iPhone and when no error is reported, untick it in Settings.</p>
+   </details>
    <details name="faq">
     <summary>How do I find a train station?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
     <p>In From or To, try “Oslo S” or “Kristiansand train station”. Look for the train icon and the label “Train station”, even if buses also stop there.</p>

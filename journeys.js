@@ -22,7 +22,7 @@ const tripQuery=`query Routes($from:Location!,$to:Location!,$time:DateTime!,$arr
     mode transportSubmode distance expectedStartTime expectedEndTime aimedStartTime aimedEndTime realtime
     fromPlace{name quay{publicCode stopPlace{id name latitude longitude parent{id name}}}}
     toPlace{name quay{publicCode stopPlace{id name parent{id name}}}}
-    line{publicCode name} serviceJourney{id}
+    line{publicCode name authority{id}} serviceJourney{id}
     fromEstimatedCall{destinationDisplay{frontText} cancellation}
    }
   }

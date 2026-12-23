@@ -87,6 +87,7 @@ test('Offline fallback only handles app files and leaves transit requests alone'
  }
  assert.equal(await fallback(scope),scope+'index.html');
  assert.equal(await fallback(scope+'app.js'),scope+'app.js');
+ assert.equal(await fallback(scope+'tickets.js'),scope+'tickets.js');
  assert.equal(fallback(scope+'unrelated.html'),undefined);
  assert.equal(fallback('https://api.entur.io/geocoder/v1/autocomplete'),undefined);
  assert.equal(fallback('https://api.entur.io/journey-planner/v3/graphql','POST'),undefined)

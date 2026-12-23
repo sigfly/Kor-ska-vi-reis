@@ -6,7 +6,7 @@ const departureQuery=`query Board($id:String!,$modes:[TransportModes!]!,$limit:I
    aimedDepartureTime expectedDepartureTime actualDepartureTime realtime forBoarding cancellation
    destinationDisplay{frontText via} quay{id publicCode}
    datedServiceJourney{id}
-   serviceJourney{id directionType publicCode operator{name} line{publicCode name authority{name}}}
+   serviceJourney{id directionType publicCode operator{name} line{publicCode name authority{id name}}}
    serviceJourneyEstimatedCalls{next{
     cancellation forAlighting expectedArrivalTime aimedArrivalTime realtime
     quay{name latitude longitude stopPlace{id name parent{id name} stopInterchangePriority}}
@@ -172,6 +172,7 @@ function departureRows(calls,place,now,previous=[]){
   rows.push({key,scheduled,expected,live:!!(c.realtime&&c.expectedDepartureTime),track:c.quay?.publicCode||'—',
 
    line:line.publicCode||journey.publicCode||line.name||'—',provider:journey.operator?.name||line.authority?.name||'—',
+   authority:line.authority?.id,
    end,destinations,onward,displayVia:display.via||[],
    direction:journey.directionType,quay:c.quay?.id,next:next?.name,x:length?dx/length:0,y:length?dy/length:0})
  }

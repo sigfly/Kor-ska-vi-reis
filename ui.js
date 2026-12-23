@@ -10,6 +10,22 @@ try{
  if(saved==='nb'||saved==='en')norwegianUI=saved==='nb'
 }catch{}
 const bokmal={
+ "Settings":"Innstillinger","Show ticket booking button":"Vis knapp for billettbestilling",
+ "Search Entur for AKT and Ruter journeys, and trains run by Vy and SJ Nord. Choose the departure in Entur.":"Finn billetter i Entur for AKT, Ruter, Vy-tog og SJ Nord. Velg avgangen i Entur.",
+ "Apps installed on this device":"Apper på denne enheten",
+ "Only tick apps you have installed. You can always use Entur on the web. Ruter opens without a selected journey.":"Kryss bare av for apper du har installert. Entur på nett er alltid tilgjengelig. Ruter åpnes uten valgt reise.",
+ "Settings only last while this page is open.":"Innstillingene beholdes bare så lenge siden er åpen.",
+ "Tickets":"Billetter","Ticket":"Billett","Open Entur app":"Åpne Entur-appen","View on Entur.no":"Vis på Entur.no",
+ "Open Ruter without journey details":"Åpne Ruter uten reisevalg",
+ "Check the departure, stops and ticket validity before paying. Entur shows a new search.":"Sjekk avgang, stopp og gyldighet før du betaler. Entur viser et nytt søk.",
+ "The app could not open and has been unchecked in Settings.":"Appen kunne ikke åpnes. Avkrysningen er fjernet i Innstillinger.",
+ "Turn on the ticket button in Settings (the gear). On a departure board, select one destination first.":"Slå på billettknappen under Innstillinger (tannhjulet). På en avgangstavle må du først velge ett reisemål.",
+ "Why is there no ticket button?":"Hvorfor ser jeg ingen billettknapp?",
+ "It is off by default. Once enabled, it appears for upcoming journeys with supported services and known stops. For a departure board, choose one destination or open a favorite route.":"Knappen er av som standard. Når den er på, vises den for kommende reiser med støttede selskaper og kjente stopp. På avgangstavlen velger du ett reisemål eller åpner en favorittrute.",
+ "Does the ticket button buy a ticket?":"Kjøper jeg billett når jeg trykker på knappen?",
+ "No. Select your departure in Entur and check the price. Not every departure has tickets available.":"Nei. Velg avgang i Entur og sjekk prisen. Noen avganger mangler billettilbud.",
+ "What if the app does not open?":"Hva gjør jeg hvis appen ikke åpnes?",
+ "Choose View on Entur.no. If Android reports a failed launch, the app is unchecked automatically. On iPhone and when no error is reported, untick it in Settings.":"Velg «Vis på Entur.no». Når Android melder at appen ikke kunne åpnes, fjernes krysset automatisk. På iPhone og når feilen ikke meldes, fjerner du selv krysset i Innstillinger.",
  "How to use the app":"Slik bruker du appen",
  "Search for a stop or allow location access and tap Closest stop.":"Søk etter et stoppested, eller trykk på Nærmeste stoppested og tillat bruk av posisjonen din.",
  "Check the direction. Tap Change direction to see departures going the other way.":"Sjekk retningen. Trykk på Bytt retning for å se avganger motsatt vei.",
@@ -164,6 +180,7 @@ function translatePage(){
 }
 
 translatePage();
+$('showSettings').onclick=()=>$('settings').showModal();
 $('showHelp').onclick=()=>{
  for(const item of $('questions').querySelectorAll('details[open]'))item.open=false;
  $('appHelp').showModal();

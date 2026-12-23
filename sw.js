@@ -1,9 +1,9 @@
 // Only the app's static files belong here. Never cache location searches or Entur responses.
 const prefix='kor-ska-vi-reis-shell-';
-const version=prefix+'v8';
+const version=prefix+'v9';
 const files=[
  'index.html','styles.css','board.css','night.svg','manifest.webmanifest',
- 'install.js','ui.js','departures.js','journeys.js','board.js','app.js',
+ 'install.js','ui.js','departures.js','journeys.js','tickets.js','board.js','app.js',
  'icons/train.svg','icons/train-180.png','icons/train-192.png','icons/train-512.png'
 ];
 const root=self.registration.scope;
