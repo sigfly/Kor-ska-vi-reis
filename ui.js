@@ -55,6 +55,7 @@ const bokmal={
  "No departures":"Ingen avganger",
  "No departures to the selected destinations.":"Ingen avganger til de valgte reisemålene.",
  "Expected":"Forventet",
+ "Expected arrival":"Forventet ankomst",
  "Time to departure":"Tid til avgang",
  "Track":"Spor",
  "Platform":"Plattform",

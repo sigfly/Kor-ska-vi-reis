@@ -7,7 +7,10 @@ const departureQuery=`query Board($id:String!,$modes:[TransportModes!]!,$limit:I
    destinationDisplay{frontText via} quay{id publicCode}
    datedServiceJourney{id}
    serviceJourney{id directionType publicCode operator{name} line{publicCode name authority{name}}}
-   serviceJourneyEstimatedCalls{next{cancellation forAlighting quay{name latitude longitude stopPlace{id name parent{id name} stopInterchangePriority}}}}
+   serviceJourneyEstimatedCalls{next{
+    cancellation forAlighting expectedArrivalTime aimedArrivalTime realtime
+    quay{name latitude longitude stopPlace{id name parent{id name} stopInterchangePriority}}
+   }}
   }
  }
 }`;
@@ -130,7 +133,9 @@ function departureRows(calls,place,now,previous=[]){
   reported.add(key);
   if(c.cancellation||c.forBoarding===false||(c.actualDepartureTime&&expected>now)||!onBoard(expected,now))continue;
   const callsAhead=c.serviceJourneyEstimatedCalls?.next||[];
-  const onward=callsAhead.filter(n=>!n.cancellation&&n.forAlighting!==false&&n.quay?.name).map(n=>n.quay);
+  const onward=callsAhead.filter(n=>!n.cancellation&&n.forAlighting!==false&&n.quay?.name).map(n=>({
+   ...n.quay,arrival:n.expectedArrivalTime||n.aimedArrivalTime,arrivalLive:!!(n.realtime&&n.expectedArrivalTime)
+  }));
   const end=onward.at(-1)?.name||display.frontText||'—';
   const destinations=[...new Set(onward.map(q=>q.name).filter(name=>name!==place.name||name===end))];
   if(!callsAhead.length&&end!=='—'&&end!==place.name)destinations.push(end);
@@ -179,8 +184,12 @@ function destinationOptions(rows,selected){
  return [...new Set([...available,...selected])].sort((a,b)=>a.localeCompare(b,'nb'))
   .map(name=>({name,available:available.has(name)}))
 }
+function destinationStop(row,destination){
+ // Favorite routes identify the station even when two stops share a name.
+ return row.onward.find(q=>destination.id?stationId(q.stopPlace)===destination.id:q.name===destination.name)
+}
 function servesDestination(row,destination){
- return row.onward.some(q=>stationId(q.stopPlace)===destination.id)
+ return !!destinationStop(row,destination)
 }
 function routeSide(groups,destination,now){
  // Prefer the next upcoming match over a departure still in its grace minute.

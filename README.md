@@ -25,6 +25,8 @@ Velg **Ferge / båt** for å se avganger med ferge og hurtigbåt. Tavlen viser k
 
 Tavlen viser inntil ni avganger i valgt retning og henter nye estimater hvert 15. sekund mens den vises. Velg **Reisemål** for å filtrere på ett eller flere stopp underveis. Hver retning har et eget filter.
 
+Med ett valgt reisemål, også for en favorittrute, står **Til** og navnet på stoppet øverst. **Forventet ankomst** viser Enturs prognose for dette stoppet på hver avgang. En stjerne markerer rutetid når sanntidsprognosen mangler. En strek betyr at ankomsttiden er ukjent. Uten filter eller med flere valgte stopp viser tavlen **Via**.
+
 Gult viser forsinkelse, blått viser tidligere avgang og en stjerne ved tidspunktet betyr kun rutetid. Nedtellingen blir rød ved null og vises i inntil ett minutt etter forventet avgang. Negativ tid bekrefter ikke at kjøretøyet har kjørt.
 
 ## Planlegg en reise

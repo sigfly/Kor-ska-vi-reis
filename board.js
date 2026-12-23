@@ -9,16 +9,26 @@ function timeCell(t,now,live=true){
  const seconds=time.endsWith(':00')?'':'<span class="seconds">'+time.slice(5)+'</span>';
  return time.slice(0,5)+seconds+(live?'':'<sup>*</sup>')+(day===osloDay(now)?'':'<span class="day">'+day+'</span>')
 }
-function boardRow(row,now,rail,selected){
- const delay=row.expected-row.scheduled;
- const style=delay>0?'late':delay<0?'early':'';
+function stopCell(row,rail,selected,destination){
+ if(destination){
+  const stop=destinationStop(row,destination);
+  const arrival=Date.parse(stop?.arrival);
+  const time=Number.isFinite(arrival)?clock(arrival).slice(0,5)+(stop.arrivalLive?'':'<sup>*</sup>'):'—';
+  return '<td class="arrival"><span>'+translate('Expected arrival')+' </span>'+
+   esc(destination.name)+' <strong>'+time+'</strong></td>'
+ }
  const stops=displayedVia(row,selected);
  const via=rail?stops.map(name=>name.replace(/ stasjon$/i,'')):stops;
+ return '<td class="via">'+esc(via.join(' · ')||'—')+'</td>'
+}
+function boardRow(row,now,rail,selected,destination){
+ const delay=row.expected-row.scheduled;
+ const style=delay>0?'late':delay<0?'early':'';
  return '<tr><td>'+timeCell(row.scheduled,now)+'</td><td>'+
   '<span class="service'+(row.line.length>4?' longCode':'')+'">'+esc(row.line)+'</span></td>'+
   '<td>'+esc(row.end)+'</td><td class="'+style+'">'+timeCell(row.expected,now,row.live)+'</td>'+
   '<td class="'+(row.expected<=now?'elapsed':'')+'">'+countdown(row.expected,now)+'</td><td>'+esc(row.track)+'</td>'+
-  '<td>'+esc(via.join(' · ')||'—')+'</td><td>'+esc(row.provider)+'</td></tr>'
+  stopCell(row,rail,selected,destination)+'<td>'+esc(row.provider)+'</td></tr>'
 }
 function sizeBoard(){
  const scroll=$('boardScroll');
@@ -98,11 +108,13 @@ function paintBoard(state,now){
  const available=state.groups[state.side].filter(r=>onBoard(r.expected,now));
  const target=state.routeSide===state.side?state.destination:null;
  const selected=state.filters[state.side],rows=matchingDepartures(available,selected,target);
+ const destination=selected.size===1?(target||{name:selected.values().next().value}):null;
  const canReverse=state.groups[1-state.side].some(r=>onBoard(r.expected,now));
  state.visible=rows;
  state.day=osloDay(now);
- departures.innerHTML=rows.map(r=>boardRow(r,now,state.rail,selected)).join('');
- $('direction').textContent=target?translate('To')+' '+target.name:directionText(available,state.axis,state.side);
+ departures.innerHTML=rows.map(r=>boardRow(r,now,state.rail,selected,destination)).join('');
+ $('stopColumn').textContent=destination?translate('Expected arrival'):'Via';
+ $('direction').textContent=destination?translate('To')+' '+destination.name:directionText(available,state.axis,state.side);
  const button=$('filterDestinations');
  button.disabled=!selected.size&&!available.some(r=>r.destinations.length);
  button.classList.toggle('active',!!selected.size);
@@ -238,6 +250,7 @@ function openBoard(item){
  $('boardSign').setAttribute('href','#'+mode+'Sign');
  $('stopName').textContent=place.name;
  $('trackTitle').textContent=translate(boardingLabel(mode));
+ $('stopColumn').textContent='Via';
  $('boardMessage').textContent=translate('Loading departures…');
  $('boardStatus').textContent='Entur';
  $('boardStatus').className='';

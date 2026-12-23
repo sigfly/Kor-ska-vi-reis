@@ -37,6 +37,12 @@
 #board td:nth-child(5).elapsed{color:#ff6262}
 #board td:nth-child(7),#board td:last-child{font-size:clamp(13px,min(1.21vw,2.15dvh),32px);line-height:1.25;font-weight:450}
 #board td:last-child{color:#d2ddeb;font-weight:600}
+#board .arrival span{display:none}
+#board .arrival strong{color:#abe3ff;white-space:nowrap}
+#board .arrival sup{font-size:.8em}
+@media(min-width:761px){
+ #board .arrival strong{display:block;font-size:1.15em}
+}
 #board .service{display:inline-block;text-align:center;min-width:2.8em;max-width:100%;padding:.17em .26em;color:#07131c;background:#9ed446;font-size:.79em;vertical-align:middle;font-weight:750}
 #board.bus .service{background:#64e1bd}
 #board .longCode{font-size:.63em;letter-spacing:-.02em}
@@ -79,7 +85,8 @@
  #board td:nth-child(2){grid-area:2 / 1}
  #board td:nth-child(3){grid-area:2 / 2 / 3 / 4;font-size:17px;padding-right:4px}
  #board td:nth-child(7){grid-area:3 / 1 / 4 / 5;font-size:13px;color:#d1dcec}
- #board td:nth-child(7):before{content:'Via ';color:#9bb1cd}
+ #board .via:before{content:'Via ';color:#9bb1cd}
+ #board .arrival span{display:inline;color:#9bb1cd}
  #board td:last-child{grid-area:2 / 4;text-align:right;font-size:12px}
  .boardFoot{font-size:11px}
  #board .service{font-size:12px;min-width:2.6em}

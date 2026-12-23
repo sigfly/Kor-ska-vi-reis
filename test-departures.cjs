@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const source=require('node:fs').readFileSync('departures.js','utf8');
 const load=new Function('translate',source+
- ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices,closestBoard,directRoute,routeIndex,parseRoutes,routeSide}');
+ ';return {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices,closestBoard,directRoute,routeIndex,parseRoutes,routeSide,destinationStop}');
 const {departureRows,splitDirections,directionText,countdown,destinationOptions,matchingDepartures,displayedVia,parseFavorites,favoriteIndex,placeChoices}=load(s=>s);
 
 const now=Date.parse('2026-01-01T23:55:00+01:00');
@@ -143,3 +143,28 @@ assert.equal(routeSide([[{...through,expected:now-1}],[through]],destination,now
 assert.equal(routeSide([[skipping],[namesake]],destination,now),null);
 assert.deepEqual(matchingDepartures([namesake,through,skipping],new Set(['Hub']),destination),[through]);
 console.log('Closest stop and favorite route checks passed');
+
+// Arrival predictions belong to the chosen stop, independently of the origin's delay.
+const {destinationStop}=load(s=>s);
+const predicted=call(90);
+predicted.expectedDepartureTime=at(120);
+const callsAhead=predicted.serviceJourneyEstimatedCalls.next;
+Object.assign(callsAhead[3],{aimedArrivalTime:at(600),expectedArrivalTime:at(784),realtime:true});
+callsAhead[3].quay.stopPlace=destination;
+Object.assign(callsAhead[6],{aimedArrivalTime:at(960),realtime:false});
+const [predictedRow]=departureRows([predicted],place,now);
+for(const choice of [destination,{name:'Hub'}]){
+ const stop=destinationStop(predictedRow,choice);
+ assert.equal(stop.arrival,at(784));
+ assert.equal(stop.arrivalLive,true)
+}
+const last=destinationStop(predictedRow,{name:'Last'});
+assert.equal(last.arrival,at(960));
+assert.equal(last.arrivalLive,false);
+assert.equal(destinationStop(predictedRow,{name:'Skipped'}),undefined);
+assert.equal(destinationStop(skipping,destination),undefined);
+assert.equal(destinationStop(namesake,destination),undefined);
+callsAhead[3].expectedArrivalTime=at(813);
+const [refreshed]=departureRows([predicted],place,now,[predictedRow]);
+assert.equal(destinationStop(refreshed,destination).arrival,at(813));
+console.log('Arrival predictions, scheduled fallback and refresh checks passed');
