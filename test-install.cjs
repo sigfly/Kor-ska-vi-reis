@@ -9,6 +9,17 @@ test('Footer version matches the offline cache release',()=>{
  assert.ok(read('sw.js').includes("const version=prefix+'"+release+"'"))
 });
 
+test('Help and its questions and answers have Norwegian translations',()=>{
+ const help=read('index.html').match(/<dialog id="appHelp"[\s\S]*?<\/dialog>/)[0];
+ const dictionary=read('ui.js').match(/const bokmal=(\{[\s\S]*?\r?\n\});/)[1];
+ const nb=vm.runInNewContext('('+dictionary+')');
+ assert.match(help,/<section id="questions">[\s\S]*?<summary>.*?<\/summary>\s*<p>/);
+ for(const text of help.split(/<[^>]+>/)){
+  const en=text.trim();
+  if(/[a-z]/i.test(en))assert.ok(nb[en],'Missing translation for '+en)
+ }
+});
+
 test('Manifest and home screen icons work in the GitHub Pages subdirectory',()=>{
  const manifest=JSON.parse(read('manifest.webmanifest'));
  const root='https://sigfly.github.io/Kor-ska-vi-reis/';

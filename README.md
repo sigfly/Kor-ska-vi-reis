@@ -4,6 +4,8 @@
 
 ## Kom i gang
 
+Trykk på **ⓘ** til høyre for språkvalget for å åpne «Slik bruker du appen». Nederst kan du trykke på et spørsmål for å lese svaret. Lukk med krysset for å komme tilbake der du var.
+
 Åpne [Kor ska vi reis?](https://sigfly.github.io/Kor-ska-vi-reis/) på telefonen og trykk på **Installer** øverst.
 
 - På Android åpner knappen installasjonsvalget når nettleseren tilbyr det. Ellers får du veiledning for Chrome-menyen.

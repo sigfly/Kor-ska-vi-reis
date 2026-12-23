@@ -50,6 +50,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Install
    </button>
    <label class="locale"><svg aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><option value="nb">Norsk</option><option value="en">English</option></select></label>
+   <button id="showHelp" type="button" aria-label="How to use the app" title="How to use the app" aria-haspopup="dialog" aria-controls="appHelp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+   </button>
   </div>
  </div>
  <nav><div class="wrap">
@@ -135,7 +138,79 @@
  <p id="candidateNote" role="status"></p>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v6</small><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v7</small><span>Norwegian time</span></div></footer>
+<dialog id="appHelp" aria-labelledby="helpTitle">
+ <form method="dialog" class="guideHead">
+  <h2 id="helpTitle">How to use the app</h2>
+  <button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+ </form>
+ <div id="helpContent" tabindex="0">
+  <section>
+   <h3><svg aria-hidden="true"><use href="#tableIcon"/></svg>Departure boards</h3>
+   <ul>
+    <li>Search for a stop or allow location access and tap Closest stop.</li>
+    <li>Check the direction. Tap Change direction to see departures going the other way.</li>
+    <li>Use Destinations to filter departures. Select just one stop to see when you’ll arrive there.</li>
+   </ul>
+   <div class="timeKey">
+    <span><b>12:05</b>Delayed</span>
+    <span><b>11:58</b>Early</span>
+    <span><b>12:00<sup>*</sup></b>Scheduled time only</span>
+   </div>
+  </section>
+  <section>
+   <h3><svg aria-hidden="true"><use href="#route"/></svg>Plan journey</h3>
+   <ul>
+    <li>Use My location or choose a starting point. In the To field, search for an address, place or stop.</li>
+    <li>Leave now or set a departure or arrival time. Tap a transport mode to include or exclude it.</li>
+    <li>Tap Find journeys for up to five options. Open one to see walking distances, transfers and waiting times.</li>
+   </ul>
+  </section>
+  <section>
+   <h3><svg aria-hidden="true"><use href="#starIcon"/></svg>What can I save?</h3>
+   <ul>
+    <li><strong>Favorite stops</strong>Tap the star on a board to save the stop, transport mode and direction.</li>
+    <li><strong>Favorite routes</strong>Tap Favorite route on a direct journey. Reopen it under Departure boards to see departures to your stop.</li>
+    <li><strong>Candidate trips</strong>Tap Save trip to keep a specific journey until its first leg starts. Saved times stay as they were when you searched.</li>
+   </ul>
+  </section>
+  <section>
+   <h3><svg aria-hidden="true"><use href="#globe"/></svg>On your device</h3>
+   <ul>
+    <li>Use the language menu at the top. If Install is available, tap it to add the app to your home screen.</li>
+    <li>Favorites stay on this device. On iPhone, save them in the installed app.</li>
+    <li>Search and live departures need an internet connection. All times are Norwegian local time.</li>
+   </ul>
+  </section>
+  <section id="questions">
+   <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.6-2 2.8m0 3h.01"/></svg>Questions and answers</h3>
+   <details name="faq">
+    <summary>Why is there an asterisk next to a time?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Entur has no live estimate for this stop yet. The board shows the scheduled time and checks for updates every 15 seconds.</p>
+   </details>
+   <details name="faq">
+    <summary>Does a red countdown mean I missed my departure?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>A red −00:30 means the expected departure time passed 30 seconds ago. The countdown alone cannot confirm whether the vehicle has left.</p>
+   </details>
+   <details name="faq">
+    <summary>Why does the board show a different destination?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Destination is the last stop on the line. If you select just one stop under Destinations, Expected arrival shows when you reach your stop, even if the service continues.</p>
+   </details>
+   <details name="faq">
+    <summary>Why can’t I save this route as a favorite?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Favorite route is available for journeys with one vehicle, including walks at either end. For journeys with transfers, use Save trip.</p>
+   </details>
+   <details name="faq">
+    <summary>Where did my saved trip go?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Check Candidate trips. If your walk starts at 08:10 and the bus leaves at 08:20, the trip disappears at 08:10. Your favorites stay saved.</p>
+   </details>
+   <details name="faq">
+    <summary>Why are my favorites missing on another phone?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>Each browser profile keeps its own list. Favorites do not sync between devices. Clearing site data removes them. On iPhone, Safari and the installed app have separate lists.</p>
+   </details>
+  </section>
+ </div>
+</dialog>
 <dialog id="installHelp" aria-labelledby="installTitle">
  <form method="dialog">
   <div class="guideHead">

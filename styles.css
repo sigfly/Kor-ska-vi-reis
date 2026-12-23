@@ -23,6 +23,9 @@ header{background:#073483 url('night.svg') center bottom 55px / auto 166px no-re
 .mast{height:166px;justify-content:space-between;align-items:flex-start;padding-top:31px}
 h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.046em;line-height:1.2;font-weight:710;text-shadow:0 2px 8px #073483}
 .tools{gap:22px;margin-top:6px}
+#showHelp{width:42px;height:42px;flex:none;border-radius:50%;margin:-2px -9px -2px -12px;color:#dceaff}
+#showHelp:hover,#appHelp button:hover{background:#ffffff1f;color:white}
+#showHelp svg{width:24px;height:24px}
 #installApp{padding:8px 13px;background:var(--bus);color:#06264a;min-height:38px;font-size:15px;gap:6px}
 #installApp:hover{background:#a4f6dd}
 #installApp svg{width:18px;stroke-width:2.2}
@@ -43,8 +46,8 @@ h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.046em;line-height:1.2;font-we
  .tools:has(#installApp:not([hidden])) #now{display:none}
  #installApp{padding:6px 8px;min-height:34px;gap:4px;font-size:13px}
 }
-@media(max-width:374px){
- .mast:has(#installApp:not([hidden])) h1{font-size:6.1vw}
+@media(max-width:400px){
+ .mast:has(#installApp:not([hidden])) h1{font-size:min(6.1vw,12vw - 21px)}
  #installApp svg{display:none}
 }
 #now{font-size:26px;font-weight:600;letter-spacing:.01em}
@@ -123,6 +126,31 @@ footer .wrap{justify-content:space-between;padding-block:16px}
 #version{color:#8b9db6;font-size:12px}
 a{color:var(--tram)}
 dialog{background:#0c1522;color:white;border:0}
+#appHelp{width:min(660px,94vw);max-width:none;max-height:90dvh;padding:0;border:1px solid var(--border);border-radius:16px}
+#appHelp[open]{display:flex;flex-direction:column}
+#appHelp::backdrop{background:#020916c9}
+#appHelp .guideHead{background:var(--blue);padding:12px 14px 12px 24px;flex:none}
+#appHelp button{width:42px;height:42px;flex:none}
+#helpContent{padding:0 24px 16px;overflow:auto;overscroll-behavior:contain;outline-offset:-3px;line-height:1.5;color:#d5e1f1}
+#helpContent section{padding:20px 0}
+#helpContent section+section{border-top:1px solid var(--border)}
+#helpContent h3{display:flex;align-items:center;gap:10px;font-size:18px;color:white;margin-bottom:10px}
+#helpContent h3 svg,#helpContent li::marker{color:var(--bus)}
+#helpContent ul{padding-left:21px;margin:0}
+#helpContent li{display:list-item;padding:0 0 0 4px;background:none;border:none;font-size:inherit}
+#helpContent li+li{margin-top:8px}
+#helpContent strong{display:block;color:var(--tram)}
+.timeKey{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:#16273b;border-radius:9px;font-size:14px}
+.timeKey span{display:flex;align-items:baseline;gap:6px}
+.timeKey b{color:white}
+.timeKey span:first-child b{color:#ffda24}
+.timeKey span:nth-child(2) b{color:#78cbff}
+.timeKey sup{line-height:0}
+#questions summary{display:flex;justify-content:space-between;gap:14px;font-weight:600;color:white;border-radius:6px;padding:13px 8px;margin-inline:-8px}
+#questions summary svg{color:var(--tram)}
+#questions details+details{border-top:1px solid var(--border)}
+#questions p{padding-bottom:16px}
+#questions details[open] summary{color:var(--bus)}
 
 article{position:relative;border-block:1px solid var(--border);margin-top:-1px;background:#0d1624}
 article h3{font-size:17px;padding:14px 16px 0;overflow-wrap:anywhere}
@@ -155,6 +183,7 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
 .point{grid-column:1/-1;display:flex;gap:14px;overflow-wrap:anywhere}
 .point time{color:var(--tram);width:4.65em;flex:none}
 @media(max-width:760px){
+ #showHelp{margin:-4px -9px -4px -5px}
  .wrap,main.wrap{width:calc(100% - 32px)}
  .mast{height:134px;padding-top:19px}
  header{background-size:auto 122px}
@@ -180,6 +209,11 @@ li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 12px;border-
  .stationControls{flex-direction:column;align-items:stretch;gap:14px}
 }
 @media(max-width:580px){
+ #appHelp{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ #appHelp .guideHead{padding:9px 10px 9px 16px}
+ #helpContent{padding:0 16px max(16px,env(safe-area-inset-bottom));font-size:15px}
+ #helpContent section{padding:16px 0}
+ .timeKey{gap:8px 16px}
  h1{font-size:clamp(23px,6.4vw,33px)}
  .mast{height:136px}
  header{background-size:auto 110px;background-position:center bottom 59px}
