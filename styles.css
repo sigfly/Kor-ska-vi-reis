@@ -144,14 +144,13 @@ dialog{background:#0c1522;color:white;border:0}
 .setting input:checked{background:var(--bus)}
 .setting input:before{content:'';display:block;background:white;width:20px;height:20px;border-radius:50%}
 .setting input:checked:before{transform:translateX(20px);background:#08294a}
-#ticketApps{border:0;border-top:1px solid var(--border);padding:0;margin:18px 0 0}
-#ticketApps legend{padding:14px 0 4px;font-weight:600;float:left;width:100%}
-#ticketApps label{clear:both;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
-#ticketApps input{width:20px;height:20px;accent-color:var(--bus);margin:0}
+#enturPreference{border-top:1px solid var(--border);padding-top:12px;margin-top:18px}
+#enturPreference label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:600}
+#enturPreference input{width:20px;height:20px;accent-color:var(--bus);margin:0}
 #ticketStops{display:block;overflow-wrap:anywhere;font-size:18px}
 #ticketDeparture{color:var(--bus);font-weight:600}
-#ticketError:empty,#settingsError:empty{display:none}
-#ticketError,#settingsError,#ticketStorage{color:#ffda55}
+#ticketError:empty{display:none}
+#ticketError,#ticketStorage{color:#ffda55}
 #ticketLinks{display:grid;gap:10px;margin-top:18px}
 #ticketLinks a{border:1px solid var(--border);text-decoration:none;padding:12px;text-align:center;font-weight:600;border-radius:9px}
 #ticketLinks a:first-child{color:#061e2c;background:var(--bus)}

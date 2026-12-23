@@ -41,14 +41,14 @@ I **Fra** og **Til** kan du søke etter «Oslo S», «Kristiansand togstasjon» 
 4. Åpne en rad for å se gange, avgang, bytter, ventetid og ankomst. Tidene gjelder hele reisen, inkludert gange. Rutetider og sanntidsanslag kan endre seg.
 5. Velg **Lagre reise** for å beholde et forslag i **Kandidatreiser**. Tider er lagret slik de var ved søket. Reisen fjernes ved starten av første etappe, også når den er til fots. Hvis appen er lukket, ryddes listen neste gang den åpnes.
 
-## Billetter (v9)
+## Billetter (v10)
 
 Åpne tannhjulet og slå på **Vis knapp for billettbestilling**. Valget er av som standard. Velg **Billett** på en kommende reise eller en kandidatreise. På en tavle må du først velge ett reisemål eller åpne en favorittrute.
 
-- **Vis på Entur.no** søker på nytt fra første påstigning til siste avstigning for AKT-buss, Ruter, Vy-tog og SJ Nord. Ved bytter må alle etappene med kollektivtransport være støttet. Velg riktig avgang og sjekk at hele reisen dekkes før du betaler. Det kan mangle billettilbud.
-- På telefon kan du krysse av for installerte apper. **Entur** forsøker å åpne samme søk i appen. **Ruter** gir en ekstra snarvei uten valgt reise på rene Ruter-reiser. AKT, Vy og SJ Nord bruker Entur i denne versjonen. SJ Nord henviser selv til [Entur](https://www.sj.no/din-reise/kjop-billett/).
-- Når en Android-nettleser returnerer til appen med feilmelding, fjernes avkrysningen bare for den aktuelle appen. På iPhone og ved manglende tilbakemelding kan du selv fjerne krysset.
-- Innstillingene lagres lokalt i `kor.tickets`. På Android brukes en midlertidig referanse i `sessionStorage` for å kjenne igjen en mislykket åpning. Lenken til Entur inneholder stopp-ID-er, tid og transportmidler. Den inneholder ingen GPS-posisjon eller privatadresse.
+- **Vis i Entur** åpner et [reisesøk hos Entur](https://developer.entur.org/pages-deep-links/) fra første påstigning til siste avstigning for AKT-buss, Ruter, Vy-tog og SJ Nord. Ved bytter må alle etappene med kollektivtransport være støttet. Velg riktig avgang og sjekk at hele reisen dekkes før du betaler. Det kan mangle billettilbud.
+- Telefonen håndterer lenken til Entur og kan åpne den i den installerte appen eller på nett. Nettappen kan ikke selv sjekke om Entur er installert. Du kan krysse av for **Jeg har Entur-appen installert** for å få egne knapper for app og nett.
+- Når Android melder tilbake at appen ikke kunne åpnes, fjernes krysset og samme søk åpnes på Entur.no. På iPhone og ved manglende tilbakemelding kan du velge **Vis på Entur.no** og selv fjerne krysset.
+- Innstillingene lagres lokalt i `kor.tickets`. Ved manuelt valg av app på Android lagres siste åpningsforsøk midlertidig i `sessionStorage` slik at nettleseren kan gjenta søket ved feil. Søket inneholder stopp-ID-er, tid og transportmidler. Det inneholder ingen GPS-posisjon eller privatadresse.
 
 Billettfunksjonen ligger i [tickets.js](tickets.js). Den registrerer valgfrie funksjoner i `window.ticketActions`. Reiseplanleggeren og tavlen kan kjøre uten modulen. Ved fjerning må innstilling, hjelpetekster og mellomlagring oppdateres samtidig.
 

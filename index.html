@@ -145,7 +145,7 @@
  <p id="candidateNote" role="status"></p>
  <p id="routeNote" role="status"></p>
 </main>
-<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v9</small><span>Norwegian time</span></div></footer>
+<footer><div class="wrap"><span>Travel data from <a href="https://entur.no/">Entur</a></span><small id="version">v10</small><span>Norwegian time</span></div></footer>
 <dialog id="settings" aria-labelledby="settingsTitle">
  <form method="dialog" class="guideHead">
   <h2 id="settingsTitle">Settings</h2>
@@ -154,14 +154,11 @@
  <div class="preferences">
   <label class="setting">Show ticket booking button<input type="checkbox" id="ticketEnabled" role="switch" aria-describedby="ticketHint" autocomplete="off"></label>
   <p id="ticketHint">Search Entur for AKT and Ruter journeys, and trains run by Vy and SJ Nord. Choose the departure in Entur.</p>
-  <fieldset id="ticketApps" hidden>
-   <legend>Apps installed on this device</legend>
-   <label><input type="checkbox" id="enturInstalled" autocomplete="off">Entur</label>
-   <label><input type="checkbox" id="ruterInstalled" autocomplete="off">Ruter</label>
-   <p>Only tick apps you have installed. You can always use Entur on the web. Ruter opens without a selected journey.</p>
-  </fieldset>
+  <div id="enturPreference" hidden>
+   <label><input type="checkbox" id="enturInstalled" aria-describedby="enturHint" autocomplete="off">I have the Entur app</label>
+   <p id="enturHint">Your phone normally opens Entur in the app or on the web. Tick this box for separate app and website buttons.</p>
+  </div>
   <p id="ticketStorage" hidden>Settings only last while this page is open.</p>
-  <p id="settingsError" role="status"></p>
  </div>
 </dialog>
 <dialog id="ticketDialog" aria-labelledby="ticketTitle">
@@ -232,8 +229,8 @@
     <p>No. Select your departure in Entur and check the price. Not every departure has tickets available.</p>
    </details>
    <details name="faq">
-    <summary>What if the app does not open?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-    <p>Choose View on Entur.no. If Android reports a failed launch, the app is unchecked automatically. On iPhone and when no error is reported, untick it in Settings.</p>
+    <summary>Do I need the Entur app?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <p>No. Tap View in Entur. Your phone can open the app if installed or use the website. For separate buttons, tick “I have the Entur app” in Settings. If Android reports a failed launch, the box is cleared and the search opens on the web.</p>
    </details>
    <details name="faq">
     <summary>How do I find a train station?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>

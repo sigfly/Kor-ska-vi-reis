@@ -17,8 +17,7 @@ function ticketSearch(legs,now){
  const query=new URLSearchParams({startId,stopId,date:String(time),timepickerMode:'departAfter',
   transportModes:[...new Set(legs.map(l=>l.mode))].join(',')});
  const service=legs.map(l=>[ticketOperators[l.authority].name,l.code].filter(Boolean).join(' ')).join(' → ');
- return {service,stops:first.from.name+' → '+last.to.name,expires:first.expected,
-  ruter:legs.every(l=>l.authority==='RUT:Authority:RUT'),query:query.toString()}
+ return {service,stops:first.from.name+' → '+last.to.name,expires:first.expected,query:query.toString()}
 }
 
 function tripTicket(route,now){
@@ -39,13 +38,16 @@ function departureTicket(state,row,destination,now){
 function ticketPreferences(raw){
  let data;
  try{data=JSON.parse(raw)}catch{}
- return {enabled:data?.enabled===true,entur:data?.entur===true,ruter:data?.ruter===true}
+ return {enabled:data?.enabled===true,entur:data?.entur===true}
 }
-function nativeTicketLink(app,query,android,back){
- const dest=app==='entur'?'entur.no/reiseresultater?'+query:'app.ruter.no/';
- if(!android)return 'https://'+dest;
- const pkg=app==='entur'?'no.entur':'no.ruter.reise';
- return 'intent://'+dest+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(back)+';end'
+// Entur registers the non-www search URL with iOS and Android. The OS
+// chooses the app or the website without exposing installed apps to us.
+function enturLink(query,web=false){
+ return (web?'https://www.entur.no/':'https://entur.no/')+'reiseresultater?'+query
+}
+function androidEnturLink(query,back){
+ return enturLink(query).replace('https:','intent:')+
+  '#Intent;scheme=https;package=no.entur;S.browser_fallback_url='+encodeURIComponent(back)+';end'
 }
 
 function initTickets(){
@@ -54,11 +56,11 @@ function initTickets(){
  const android=/Android/i.test(navigator.userAgent);
  const mobile=android||/iPhone|iPad|iPod/i.test(navigator.userAgent)||
   (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const controls={enabled:$('ticketEnabled'),entur:$('enturInstalled'),ruter:$('ruterInstalled')};
+ const controls={enabled:$('ticketEnabled'),entur:$('enturInstalled')};
  let prefs=ticketPreferences(),current,attempt;
  function sync(){
   for(const [name,control] of Object.entries(controls))control.checked=prefs[name];
-  $('ticketApps').hidden=!mobile||!prefs.enabled
+  $('enturPreference').hidden=!mobile||!prefs.enabled
  }
  function save(){
   sync();
@@ -89,44 +91,46 @@ function initTickets(){
  function onFallback(){
   if(!location.hash.startsWith('#ticket-failed-'))return;
   try{attempt=attempt||JSON.parse(sessionStorage.getItem(failureKey))}catch{}
-  if(!attempt||location.hash!==attempt.hash||!['entur','ruter'].includes(attempt.app))return;
+  if(!attempt||location.hash!==attempt.hash||attempt.app!=='entur')return;
   history.replaceState(history.state,'',location.pathname+location.search);
-  prefs[attempt.app]=false;
+  prefs.entur=false;
+  const query=attempt.query;
   attempt=null;
   try{sessionStorage.removeItem(failureKey)}catch{}
   save();
-  if(dialog.open)showLinks();
-  else $('settings').showModal();
-  const msg=translate('The app could not open and has been unchecked in Settings.');
-  if(dialog.open)error.textContent=msg;
-  else $('settingsError').textContent=msg
+  if(dialog.open){
+   showLinks();
+   error.textContent=translate('Entur could not open. The app option was unchecked.')
+  }
+  if(prefs.enabled&&query)location.assign(enturLink(query,true))
  }
  window.addEventListener('hashchange',onFallback);
  window.addEventListener('pageshow',onFallback);
- $('settings').addEventListener('close',()=>{$('settingsError').textContent=''});
- function link(label,url,app){
+ function link(label,url){
   const a=document.createElement('a');
   a.textContent=translate(label);
   a.rel='noopener noreferrer';
-  if(app){
-   const hash='#ticket-failed-'+crypto.getRandomValues(new Uint32Array(3)).join('-');
-   const back=new URL(location.href);
-   back.hash=hash;
-   a.href=nativeTicketLink(app,current.query,android,back.href);
-   if(android)a.onclick=()=>{
-    attempt={hash,app};
-    try{sessionStorage.setItem(failureKey,JSON.stringify(attempt))}catch{}
-   }
-  }else a.href=url;
-  if(!app||!android)a.target='_blank';
+  a.href=url;
+  a.target='_blank';
   return a
  }
  function showLinks(){
-  const links=[];
-  if(mobile&&prefs.entur)links.push(link('Open Entur app',null,'entur'));
-  links.push(link('View on Entur.no','https://www.entur.no/reiseresultater?'+current.query));
-  if(mobile&&prefs.ruter&&current.ruter)links.push(link('Open Ruter without journey details',null,'ruter'));
-  $('ticketLinks').replaceChildren(...links)
+  const {query}=current;
+  const installed=mobile&&prefs.entur;
+  const primary=link(installed?'Open Entur app':'View in Entur',enturLink(query));
+  if(installed&&android){
+   const hash='#ticket-failed-'+crypto.getRandomValues(new Uint32Array(3)).join('-');
+   const back=new URL(location.href);
+   back.hash=hash;
+   primary.href=androidEnturLink(query,back.href);
+   primary.target='_self';
+   primary.onclick=()=>{
+    attempt={hash,app:'entur',query};
+    try{sessionStorage.setItem(failureKey,JSON.stringify(attempt))}catch{}
+   }
+  }
+  $('ticketLinks').replaceChildren(primary);
+  if(installed)$('ticketLinks').append(link('View on Entur.no',enturLink(query,true)))
  }
  function open(info){
   if(!prefs.enabled||info.expires<=Date.now())return;
